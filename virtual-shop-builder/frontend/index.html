@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Shop Builder Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="dashboard">
+  <main class="shell">
+    <section class="hero-panel">
+      <div class="hero-badge">Virtual Shop Builder</div>
+      <h1>Build the shop, publish the products, track the paid orders.</h1>
+      <p>The dashboard is wired directly to the Flask API, so anything you create here appears in the marketplace and storefront immediately.</p>
+      <div class="hero-stats">
+        <article>
+          <strong id="heroProductCount">0</strong>
+          <span>Products live</span>
+        </article>
+        <article>
+          <strong id="heroOrderCount">0</strong>
+          <span>Orders received</span>
+        </article>
+      </div>
+      <div class="hero-links">
+        <a class="ghost-link" href="/marketplace.html">Open marketplace</a>
+        <a class="ghost-link" id="heroStoreLink" href="/store.html">Open storefront</a>
+      </div>
+    </section>
+
+    <section class="content-panel">
+      <div id="loginView" class="stack gap-xl">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">Admin access</span>
+            <h2>Login to the builder dashboard</h2>
+          </div>
+          <span class="tag">Demo ready</span>
+        </div>
+        <form id="loginForm" class="stack gap-md">
+          <label class="field">
+            <span>Email</span>
+            <input type="email" name="email" value="admin@virtualshop.test" required>
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input type="password" name="password" value="admin123" required>
+          </label>
+          <button class="btn btn-primary" type="submit">Login</button>
+        </form>
+        <p class="helper-text">Default demo credentials are prefilled so you can test the full flow right away.</p>
+      </div>
+
+      <div id="dashboardView" class="hidden stack gap-xl">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">Builder dashboard</span>
+            <h2 id="welcomeMessage">Manage your shop</h2>
+          </div>
+          <button class="btn btn-soft" id="logoutButton" type="button">Logout</button>
+        </div>
+
+        <section class="card-grid">
+          <article class="card stat-card">
+            <span>Total products</span>
+            <strong id="productCount">0</strong>
+          </article>
+          <article class="card stat-card">
+            <span>Total orders</span>
+            <strong id="orderCount">0</strong>
+          </article>
+          <article class="card stat-card">
+            <span>Paid orders</span>
+            <strong id="paidOrderCount">0</strong>
+          </article>
+        </section>
+
+        <section class="two-column">
+          <article class="card">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">Shop setup</span>
+                <h3>Shop details</h3>
+              </div>
+            </div>
+            <form id="shopForm" class="stack gap-md">
+              <label class="field">
+                <span>Shop name</span>
+                <input type="text" name="name" required>
+              </label>
+              <label class="field">
+                <span>Category</span>
+                <input type="text" name="category" required>
+              </label>
+              <label class="field">
+                <span>Theme color</span>
+                <input type="color" name="theme_color" value="#d96b3b" required>
+              </label>
+              <label class="field">
+                <span>Description</span>
+                <textarea name="description" rows="4" placeholder="Tell shoppers what makes the store special."></textarea>
+              </label>
+              <button class="btn btn-primary" type="submit">Save shop</button>
+            </form>
+          </article>
+
+          <article class="card">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">Product catalog</span>
+                <h3>Add a product</h3>
+              </div>
+            </div>
+            <form id="productForm" class="stack gap-md">
+              <label class="field">
+                <span>Product name</span>
+                <input type="text" name="name" required>
+              </label>
+              <label class="field">
+                <span>Price (INR)</span>
+                <input type="number" min="1" step="0.01" name="price" required>
+              </label>
+              <label class="field">
+                <span>Description</span>
+                <textarea name="description" rows="4" placeholder="Short product description"></textarea>
+              </label>
+              <button class="btn btn-primary" type="submit">Add product</button>
+            </form>
+          </article>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Live products</span>
+              <h3>Catalog</h3>
+            </div>
+          </div>
+          <div id="productList" class="grid-list empty-state">No products yet.</div>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Incoming orders</span>
+              <h3>Recent orders</h3>
+            </div>
+          </div>
+          <div id="orderList" class="order-list empty-state">Orders will appear here after storefront checkout.</div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

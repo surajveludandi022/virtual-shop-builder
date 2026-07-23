@@ -1,0 +1,2490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>VirtualShop - Marketplace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--orange:#f90;--orange-d:#e47911;--navy:#131921;--navy2:#232f3e;--txt:#0f1111;--muted:#565959;--hint:#767676;--border:#ddd;--bg:#f3f3f3;--surf:#fff;--red:#b12704;--green:#007600;--r:4px;--r2:8px;--r3:14px;--font:"DM Sans",sans-serif;--mono:"DM Mono",monospace}
+body{font-family:var(--font);background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased;min-height:100vh}
+a{text-decoration:none;color:inherit}
+button{font-family:var(--font);cursor:pointer}
+input,select,textarea{font-family:var(--font)}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-thumb{background:#ccc;border-radius:4px}
+
+.top-bar{background:var(--navy);color:#fff;padding:0;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.nav1{display:flex;align-items:center;height:56px;padding:0 16px;gap:8px;background:var(--navy)}
+.nav1-logo{display:flex;align-items:flex-end;gap:1px;cursor:pointer;padding:4px 8px;border:1.5px solid transparent;border-radius:3px;transition:border-color .12s;margin-right:4px}
+.nav1-logo:hover{border-color:var(--orange)}
+.logo-text{font-size:13px;font-weight:600;color:#fff;margin-bottom:2px}
+.logo-top{font-size:9px;color:var(--orange);font-weight:600;letter-spacing:.02em;margin-bottom:-1px}
+.nav1-deliver{display:flex;flex-direction:column;cursor:pointer;padding:3px 8px;border:1.5px solid transparent;border-radius:3px;transition:border-color .12s;min-width:0;flex-shrink:0}
+.nav1-deliver:hover{border-color:var(--orange)}
+.deliver-top{font-size:10px;color:#ccc;display:flex;align-items:center;gap:3px}
+.deliver-loc{font-size:13px;font-weight:600;color:#fff;white-space:nowrap}
+.search-bar{flex:1;display:flex;align-items:center;background:#fff;border-radius:var(--r);overflow:hidden;border:2px solid var(--orange);min-width:0}
+.search-cat{border:none;border-right:1px solid #ccc;padding:0 10px;height:38px;background:#e8e8e8;font-size:12px;color:var(--txt);cursor:pointer;white-space:nowrap;outline:none}
+.search-input{flex:1;border:none;padding:0 12px;height:38px;font-size:14px;color:var(--txt);outline:none;min-width:0}
+.search-btn{width:52px;height:38px;background:var(--orange);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#111;flex-shrink:0;transition:background .12s}
+.search-btn:hover{background:var(--orange-d)}
+.nav1-lang{display:flex;flex-direction:column;align-items:center;padding:3px 8px;border:1.5px solid transparent;border-radius:3px;transition:border-color .12s;cursor:pointer;flex-shrink:0}
+.nav1-lang:hover{border-color:var(--orange)}
+.lang-txt{font-size:12px;font-weight:600;color:#fff}
+.nav1-acct,.nav1-orders,.nav1-cart{display:flex;flex-direction:column;padding:3px 8px;border:1.5px solid transparent;border-radius:3px;transition:border-color .12s;cursor:pointer;flex-shrink:0;white-space:nowrap}
+.nav1-acct:hover,.nav1-orders:hover,.nav1-cart:hover{border-color:var(--orange)}
+.nav1-top{font-size:10px;color:#ccc}
+.nav1-bot{font-size:13px;font-weight:700;color:#fff}
+.cart-icon{display:flex;align-items:flex-end;gap:4px}
+.cart-count{font-size:20px;font-weight:700;color:var(--orange);font-family:var(--mono)}
+
+.nav2{background:var(--navy2);display:flex;align-items:center;height:36px;padding:0 16px;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav2::-webkit-scrollbar{display:none}
+.nav2-item{display:flex;align-items:center;gap:6px;padding:0 10px;height:36px;font-size:13px;font-weight:500;color:#fff;cursor:pointer;border:1.5px solid transparent;border-radius:3px;transition:border-color .12s;white-space:nowrap;flex-shrink:0}
+.nav2-item:hover,.nav2-item.on{border-color:var(--orange)}
+.nav2-item.all{font-weight:700}
+.nav2-ico{font-size:11px;font-weight:700;letter-spacing:.04em}
+
+.ticker-wrap{background:#e47911;overflow:hidden;height:34px;display:flex;align-items:center}
+.ticker{display:flex;gap:0;animation:tick 28s linear infinite;white-space:nowrap}
+.ticker:hover{animation-play-state:paused}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tick-item{display:flex;align-items:center;gap:8px;padding:0 24px;font-size:12px;font-weight:500;color:#fff;border-right:1px solid rgba(255,255,255,.25);height:34px;flex-shrink:0}
+.tick-badge{background:#cc0c39;color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:3px}
+
+.hero{max-width:1300px;margin:0 auto;padding:14px 16px 0;display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.hero-card{border-radius:var(--r2);overflow:hidden;cursor:pointer;position:relative;transition:box-shadow .14s}
+.hero-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.18)}
+.hero-main{background:#f0a500;padding:28px 28px 0;min-height:200px;display:flex;flex-direction:column}
+.hero-tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(0,0,0,.55);margin-bottom:6px}
+.hero-h{font-size:28px;font-weight:700;line-height:1.15;margin-bottom:8px;color:#111}
+.hero-s{font-size:13px;color:rgba(0,0,0,.6);margin-bottom:18px;line-height:1.5}
+.hero-btn{display:inline-flex;align-items:center;gap:6px;background:#111;color:#fff;padding:10px 18px;border-radius:var(--r);font-size:13px;font-weight:600;border:none;cursor:pointer;transition:background .12s}
+.hero-btn:hover{background:#333}
+.hero-emos{position:absolute;right:16px;bottom:0;font-size:54px;line-height:1;opacity:.9;display:flex;gap:8px}
+.hero-bubble{width:58px;height:58px;border-radius:16px;background:rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#111}
+.hero-sm{padding:22px;display:flex;flex-direction:column;justify-content:space-between;min-height:140px}
+.hero-sm-1{background:#131921;color:#fff}
+.hero-sm-2{background:#1a6e5c;color:#fff}
+.hero-sm-tag{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:6px}
+.hero-sm-ico{font-size:16px;font-weight:700;margin-bottom:8px}
+.hero-sm-h{font-size:18px;font-weight:700;line-height:1.2;margin-bottom:6px}
+.hero-sm-s{font-size:11px;opacity:.75;margin-bottom:12px;line-height:1.5}
+.hero-sm-btn{display:inline-flex;align-items:center;gap:5px;color:#fff;font-size:12px;font-weight:600;border:1.5px solid rgba(255,255,255,.5);padding:7px 13px;border-radius:var(--r);cursor:pointer;background:transparent;transition:all .12s}
+.hero-sm-btn:hover{background:rgba(255,255,255,.1);border-color:#fff}
+
+.section{max-width:1300px;margin:0 auto;padding:22px 16px 0}
+.section-head{display:flex;align-items:baseline;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.section-t{font-size:22px;font-weight:700;color:var(--txt)}
+.section-sub{font-size:13px;color:var(--hint)}
+.see-all{font-size:13px;color:#007185;cursor:pointer}
+.see-all:hover{text-decoration:underline;color:#c7511f}
+.timer{font-size:13px;color:var(--red);font-weight:600;font-family:var(--mono);display:flex;align-items:center;gap:5px;margin-left:auto}
+
+.prod-scroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;-ms-overflow-style:none;scrollbar-width:none}
+.prod-scroll::-webkit-scrollbar{display:none}
+.prod-card{background:var(--surf);border-radius:var(--r2);border:1px solid var(--border);padding:0;min-width:198px;max-width:198px;cursor:pointer;transition:box-shadow .14s,transform .14s;flex-shrink:0;overflow:hidden}
+.prod-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.12);transform:translateY(-2px)}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.prod-grid .prod-card{min-width:unset;max-width:unset;width:100%}
+.prod-img{height:132px;display:flex;align-items:center;justify-content:center;background:#f8f8f8;position:relative}
+.prod-mark{width:68px;height:68px;border-radius:18px;background:#232f3e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;letter-spacing:.08em}
+.prod-badge{position:absolute;top:7px;left:7px;background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:3px 7px;border-radius:3px}
+.prod-dt{position:absolute;right:7px;bottom:7px;background:#fff;color:#111;font-size:10px;font-weight:700;padding:4px 8px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.prod-body{padding:11px}
+.prod-price-row{display:flex;align-items:baseline;gap:6px;margin-bottom:2px}
+.prod-price{font-size:18px;font-weight:700;color:var(--txt)}
+.prod-orig{font-size:12px;color:var(--hint);text-decoration:line-through}
+.prod-save{font-size:11px;color:var(--red);font-weight:600}
+.prod-name{font-size:14px;font-weight:600;color:var(--txt);margin-bottom:2px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.prod-shop{font-size:11px;color:var(--hint);margin-bottom:4px}
+.prod-delivery{font-size:11px;color:var(--green);margin-top:3px}
+.add-cart-btn{width:100%;padding:9px;background:var(--orange);border:none;border-radius:99px;font-size:12px;font-weight:700;color:#111;cursor:pointer;margin-top:10px;transition:background .12s}
+.add-cart-btn:hover{background:var(--orange-d)}
+.prod-link{font-size:11px;color:#007185;margin-top:8px;display:inline-flex}
+
+.cat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:0}
+.cat-card{background:var(--surf);border-radius:var(--r2);border:1px solid var(--border);padding:18px 12px;text-align:center;cursor:pointer;transition:box-shadow .14s,border-color .14s}
+.cat-card:hover,.cat-card.on{box-shadow:0 3px 12px rgba(0,0,0,.1);border-color:#f90}
+.cat-card.on{border-width:2px}
+.cat-emo{width:52px;height:52px;border-radius:14px;background:#232f3e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;margin:0 auto 10px;letter-spacing:.08em}
+.cat-name{font-size:14px;font-weight:600;color:var(--txt);margin-bottom:3px}
+.cat-count{font-size:12px;color:var(--hint)}
+
+.filter-row{display:flex;align-items:center;gap:8px;margin:18px 0 14px;flex-wrap:wrap}
+.filter-chip{padding:6px 14px;border-radius:99px;border:1px solid var(--border);background:var(--surf);font-size:12px;font-weight:500;cursor:pointer;color:var(--txt);transition:all .12s}
+.filter-chip:hover{border-color:#999}
+.filter-chip.on{background:#232f3e;color:#fff;border-color:#232f3e}
+.sort-wrap{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--hint)}
+.sort-wrap select{padding:5px 10px;border:1px solid var(--border);border-radius:var(--r);font-size:12px;background:var(--surf);color:var(--txt);cursor:pointer;outline:none}
+.builder-badge{position:fixed;top:70px;right:16px;background:var(--navy);border:1.5px solid #818cf8;color:#a5b4fc;padding:8px 14px;border-radius:99px;font-size:11px;font-weight:600;display:flex;align-items:center;gap:6px;z-index:200;cursor:pointer;transition:all .14s;box-shadow:0 2px 12px rgba(79,70,229,.25)}
+.builder-badge:hover{background:#1e1b4b;color:#fff;border-color:#a5b4fc}
+.builder-badge .bdot{width:16px;height:16px;border-radius:4px;background:#818cf8;display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff;font-weight:700;flex-shrink:0}
+
+#cart-indicator{position:fixed;bottom:24px;right:24px;background:var(--navy);color:#fff;padding:12px 20px;border-radius:99px;font-size:13px;font-weight:700;display:none;align-items:center;gap:8px;box-shadow:0 4px 20px rgba(0,0,0,.25);z-index:220;animation:slideUp .2s ease;cursor:pointer}
+@keyframes slideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ci-cnt{background:var(--orange);color:#111;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;font-family:var(--mono)}
+.ci-x{background:none;border:none;color:rgba(255,255,255,.75);cursor:pointer;font-size:14px;padding:0 2px}
+.ci-x:hover{color:#fff}
+.cart-ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:221}
+.cart-ov.open{display:block}
+.cart-panel{position:fixed;right:0;top:0;height:100vh;width:430px;background:var(--surf);z-index:222;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .22s ease;box-shadow:-8px 0 32px rgba(0,0,0,.18)}
+.cart-panel.open{transform:none}
+.cart-hd{padding:20px 22px 16px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.cart-hd-t{font-size:18px;font-weight:700}
+.cart-hd-s{font-size:12px;color:var(--hint);margin-top:4px}
+.cart-x{background:none;border:none;color:#666;font-size:18px;padding:2px 4px;border-radius:6px}
+.cart-x:hover{background:#f3f4f6}
+.cart-items{flex:1;overflow-y:auto;padding:18px 20px}
+.cart-empty{border:1px dashed var(--border);border-radius:16px;padding:24px;text-align:center;color:var(--muted);background:#fafafa}
+.delivery-block{border:1px solid var(--border);border-radius:16px;padding:14px;background:#fff;margin-bottom:14px}
+.delivery-title{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;margin-bottom:10px}
+.delivery-pill{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;background:#eff6ff;color:#1d4ed8;font-size:11px;font-weight:700}
+.delivery-shop{border-top:1px solid #f0f0f0;padding-top:10px;margin-top:10px}
+.delivery-shop:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.delivery-shop-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;font-weight:700;margin-bottom:8px}
+.shop-link{color:#007185}
+.shop-link:hover{text-decoration:underline}
+.cart-item{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid #f4f4f4}
+.cart-item:last-child{border-bottom:none;padding-bottom:0}
+.cart-mark{width:52px;height:52px;border-radius:14px;background:#232f3e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;letter-spacing:.08em}
+.ci-name{font-size:13px;font-weight:700;color:#111;line-height:1.35}
+.ci-meta{font-size:11px;color:var(--hint);margin-top:4px}
+.ci-qty{display:flex;align-items:center;gap:8px;margin-top:8px}
+.qty-btn{width:28px;height:28px;border-radius:99px;border:1px solid var(--border);background:#fff;font-size:16px;display:flex;align-items:center;justify-content:center}
+.qty-btn:hover{border-color:#999}
+.qty-v{min-width:18px;text-align:center;font-size:12px;font-weight:700}
+.ci-tot{font-size:13px;font-weight:700;font-family:var(--mono)}
+.cart-ft{padding:18px 22px;border-top:1px solid var(--border);background:#fff}
+.cart-totals{font-size:13px;color:var(--muted);margin-bottom:12px}
+.tot-row,.tot-final{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.tot-final{font-size:16px;color:#111;font-weight:700}
+.checkout-btn{width:100%;padding:14px;background:var(--orange);color:#111;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;transition:background .13s}
+.checkout-btn:hover{background:var(--orange-d)}
+
+.mover{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:230;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{background:#fff;border-radius:20px;max-height:92vh;overflow-y:auto;width:min(920px,100%);box-shadow:0 20px 60px rgba(0,0,0,.24)}
+.modal-hd{padding:22px 24px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.modal-title{font-size:22px;font-weight:700;color:#111;line-height:1.2}
+.modal-sub{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.55}
+.modal-close{background:none;border:none;font-size:18px;color:#666;padding:4px 6px;border-radius:8px}
+.modal-close:hover{background:#f3f4f6}
+.modal-body{padding:20px 24px}
+.modal-ft{padding:0 24px 24px;display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.btn{padding:12px 16px;border-radius:12px;border:1px solid var(--border);background:#fff;color:#111;font-size:13px;font-weight:700}
+.btn:hover{border-color:#999}
+.btn-pri{background:var(--orange);border-color:var(--orange);color:#111}
+.btn-pri:hover{background:var(--orange-d);border-color:var(--orange-d)}
+.checkout-grid{display:grid;grid-template-columns:1.2fr .9fr;gap:18px}
+.summary-card{border:1px solid var(--border);border-radius:18px;padding:16px;background:#fafafa}
+.summary-title{font-size:14px;font-weight:700;margin-bottom:12px}
+.summary-section{border-top:1px solid #ececec;padding-top:12px;margin-top:12px}
+.summary-section:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.summary-line{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:#555;margin-bottom:6px}
+.summary-total{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px;font-weight:700;margin-top:14px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;font-weight:700;color:#444;margin-bottom:6px}
+.field input,.field textarea{width:100%;padding:12px 13px;border:1px solid var(--border);border-radius:12px;background:#fff;font-size:14px;outline:none}
+.field input:focus,.field textarea:focus{border-color:#f90;box-shadow:0 0 0 3px rgba(255,153,0,.12)}
+.field textarea{min-height:94px;resize:vertical}
+.inline-note{padding:12px 14px;border-radius:14px;background:#fff8e5;border:1px solid #ffe0a6;font-size:12px;color:#6b5300;line-height:1.5;margin-bottom:14px}
+.auth-tabs{display:flex;gap:8px;margin-bottom:16px}
+.auth-tab{flex:1;padding:11px 12px;border-radius:12px;border:1px solid var(--border);background:#fff;font-size:13px;font-weight:700;color:#555}
+.auth-tab.on{border-color:#f90;background:#fff8ec;color:#111}
+.account-card{border:1px solid var(--border);border-radius:18px;padding:16px;background:#fafafa}
+.account-row{padding:10px 0;border-top:1px solid #ececec}
+.account-row:first-of-type{border-top:none;padding-top:0}
+.account-k{font-size:12px;color:var(--hint);margin-bottom:4px}
+.account-v{font-size:13px;font-weight:700;color:#111}
+.orders-list{display:grid;gap:12px}
+.order-card{border:1px solid var(--border);border-radius:18px;padding:16px;background:#fff}
+.order-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.order-id{font-size:14px;font-weight:700}
+.order-shop{font-size:12px;color:var(--muted);margin-top:4px}
+.order-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.status-pill{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700}
+.status-pending{background:#fef3c7;color:#92400e}
+.status-confirmed{background:#dcfce7;color:#166534}
+.status-delivered{background:#dbeafe;color:#1d4ed8}
+.status-cancelled{background:#fee2e2;color:#991b1b}
+.status-default{background:#f3f4f6;color:#374151}
+.mini-link{color:#007185;font-size:12px;font-weight:700}
+.mini-link:hover{text-decoration:underline}
+.upi-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.upi-app{border:1px solid var(--border);border-radius:14px;padding:12px;background:#fff;text-align:center;font-size:12px;font-weight:700;color:#333}
+.upi-app.on{border-color:#f90;background:#fff8ec;color:#111}
+.upi-hint{padding:12px 14px;border-radius:14px;background:#f8fafc;border:1px solid #e2e8f0;font-size:12px;color:#475569;line-height:1.6}
+.processing{display:flex;align-items:center;gap:10px;font-size:13px;color:#555;margin-top:12px}
+.spinner{width:18px;height:18px;border:2px solid #e5e7eb;border-top-color:#f90;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.success-wrap{text-align:center}
+.success-badge{display:inline-flex;align-items:center;padding:6px 12px;border-radius:99px;background:#dcfce7;color:#166534;font-size:12px;font-weight:700;margin-bottom:12px}
+.success-orders{display:grid;gap:10px;margin-top:16px;text-align:left}
+.success-order{border:1px solid var(--border);border-radius:16px;padding:12px;background:#fafafa}
+.empty-state{border:1px dashed var(--border);border-radius:18px;padding:28px;text-align:center;color:var(--muted);background:#fafafa}
+.footer{background:var(--navy2);color:rgba(255,255,255,.7);text-align:center;padding:20px;margin-top:32px;font-size:12px}
+#market-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#111;color:#fff;padding:12px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:all .18s ease;z-index:240}
+#market-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#market-toast.error{background:#991b1b}
+
+@media(max-width:980px){.hero{grid-template-columns:1fr}.hero-sm{display:none}.cat-grid{grid-template-columns:repeat(3,1fr)}.checkout-grid{grid-template-columns:1fr}}
+@media(max-width:860px){.nav1-lang,.nav1-acct,.nav1-orders{display:none}}
+@media(max-width:680px){.cat-grid{grid-template-columns:repeat(2,1fr)}.prod-grid{grid-template-columns:repeat(2,1fr)}.hero-main{padding:20px 16px 0;min-height:170px}.hero-h{font-size:22px}.cart-panel{width:100vw}.upi-apps{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="builder-badge" onclick="window.location='/static/index.html'">
+  <div class="bdot">V</div>
+  Back to Shop Builder
+</div>
+
+<div class="top-bar">
+  <div class="nav1">
+    <div class="nav1-logo" onclick="window.location.reload()">
+      <div>
+        <div class="logo-top">Virtual</div>
+        <div class="logo-text">Shop</div>
+      </div>
+    </div>
+    <div class="nav1-deliver">
+      <div class="deliver-top">Deliver to</div>
+      <div class="deliver-loc">India 400001</div>
+    </div>
+    <div class="search-bar">
+      <select class="search-cat" id="search-cat-sel" onchange="triggerSearch()">
+        <option value="">All departments</option>
+      </select>
+      <input class="search-input" id="search-input" placeholder="Search VirtualShop..." oninput="doSearch(this.value)">
+      <button class="search-btn" onclick="triggerSearch()">Go</button>
+    </div>
+    <div class="nav1-lang"><span class="lang-txt">EN</span></div>
+    <div class="nav1-acct" onclick="openAccountModal()">
+      <div class="nav1-top" id="nav-account-top">Browse as</div>
+      <div class="nav1-bot" id="nav-account-bot">Guest</div>
+    </div>
+    <div class="nav1-orders" onclick="openOrdersModal()">
+      <div class="nav1-top">Your</div>
+      <div class="nav1-bot">& Orders</div>
+    </div>
+    <div class="nav1-cart" onclick="openCart()">
+      <div class="cart-icon"><span style="font-size:24px">Bag</span><span class="cart-count" id="cart-count">0</span></div>
+      <div class="nav1-bot" style="font-size:12px">Cart</div>
+    </div>
+  </div>
+  <div class="nav2">
+    <div class="nav2-item all on" id="nav-all" data-category="" onclick="filterCat('all',this)"><span class="nav2-ico">ALL</span> All</div>
+    <div class="nav2-item" data-category="fastfood" onclick="filterCat('fastfood',this)"><span class="nav2-ico">FF</span> Fast Food</div>
+    <div class="nav2-item" data-category="italian" onclick="filterCat('italian',this)"><span class="nav2-ico">IT</span> Italian</div>
+    <div class="nav2-item" data-category="japanese" onclick="filterCat('japanese',this)"><span class="nav2-ico">JP</span> Japanese</div>
+    <div class="nav2-item" data-category="bakery" onclick="filterCat('bakery',this)"><span class="nav2-ico">BK</span> Bakery</div>
+    <div class="nav2-item" onclick="scrollToDeals()"><span class="nav2-ico">HOT</span> Today's Deals</div>
+    <div class="nav2-item" onclick="filterDelivery('INSTANT')"><span class="nav2-ico">EXP</span> Express</div>
+    <div class="nav2-item" onclick="filterDelivery('SCHEDULED')"><span class="nav2-ico">STD</span> Shipping</div>
+  </div>
+</div>
+
+<div class="ticker-wrap">
+  <div class="ticker" id="ticker"></div>
+</div>
+
+<div class="hero" id="hero-section">
+  <div class="hero-card hero-main">
+    <div class="hero-tag">Marketplace</div>
+    <div class="hero-h">Real shops. Live products. One checkout.</div>
+    <div class="hero-s">Browse every active shop, mix delivery types in one cart, and pay through UPI without signing in.</div>
+    <button class="hero-btn" onclick="scrollToDeals()">Shop deals</button>
+    <div class="hero-emos">
+      <div class="hero-bubble">FF</div>
+      <div class="hero-bubble">IT</div>
+      <div class="hero-bubble">JP</div>
+      <div class="hero-bubble">BK</div>
+    </div>
+  </div>
+  <div class="hero-card hero-sm hero-sm-1">
+    <div>
+      <div class="hero-sm-tag">UPI only</div>
+      <div class="hero-sm-ico">UPI</div>
+      <div class="hero-sm-h">Razorpay test mode with UPI flow</div>
+      <div class="hero-sm-s">When keys are configured the checkout opens Razorpay with only UPI enabled. Local demo mode still works without keys.</div>
+    </div>
+    <button class="hero-sm-btn" onclick="openAccountModal()">Optional user account</button>
+  </div>
+  <div class="hero-card hero-sm hero-sm-2">
+    <div>
+      <div class="hero-sm-tag">Grouped cart</div>
+      <div class="hero-sm-ico">MIX</div>
+      <div class="hero-sm-h">Food, express, and shipping separated cleanly</div>
+      <div class="hero-sm-s">Your cart stays organized by delivery service so each shop gets the right order and ETA.</div>
+    </div>
+    <button class="hero-sm-btn" onclick="openCart()">View cart</button>
+  </div>
+</div>
+
+<div class="section" id="deals-section">
+  <div class="section-head">
+    <div class="section-t">Deals of the Day</div>
+    <a class="see-all" onclick="scrollToProducts()">See all deals</a>
+    <div class="timer">Ends in <span id="timer">06:42:19</span></div>
+  </div>
+  <div class="prod-scroll" id="deals-scroll"></div>
+</div>
+
+<div class="section" id="category-section">
+  <div class="section-head"><div class="section-t">Shop by Category</div></div>
+  <div class="cat-grid" id="cat-grid"></div>
+</div>
+
+<div class="section" id="products-section">
+  <div class="section-head">
+    <div>
+      <div class="section-t" id="prods-title">All Products</div>
+      <div class="section-sub" id="prods-sub"></div>
+    </div>
+  </div>
+  <div class="filter-row">
+    <button class="filter-chip on" data-delivery="" onclick="filterDeliveryChip('',this)">All</button>
+    <button class="filter-chip" data-delivery="FOOD" onclick="filterDeliveryChip('FOOD',this)">Food delivery</button>
+    <button class="filter-chip" data-delivery="INSTANT" onclick="filterDeliveryChip('INSTANT',this)">Express</button>
+    <button class="filter-chip" data-delivery="SCHEDULED" onclick="filterDeliveryChip('SCHEDULED',this)">Standard shipping</button>
+    <div class="sort-wrap">
+      Sort by:
+      <select onchange="sortProds(this.value)">
+        <option value="default">Featured</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+        <option value="disc">Biggest discount</option>
+      </select>
+    </div>
+  </div>
+  <div class="prod-grid" id="prod-grid"></div>
+</div>
+
+<div class="footer">
+  <div style="margin-bottom:8px;font-size:13px;color:#fff;font-weight:500">VirtualShop - Powered by Virtual Shop Builder</div>
+  <div>Every product on this marketplace is loaded from the Flask backend in real time.</div>
+</div>
+<div id="cart-indicator" onclick="openCart()">
+  Cart <span class="ci-cnt" id="ci-cnt">0</span>
+  <button class="ci-x" onclick="event.stopPropagation();hideCartIndicator()">x</button>
+</div>
+
+<div class="cart-ov" id="cart-ov" onclick="closeCart()"></div>
+<aside class="cart-panel" id="cart-panel">
+  <div class="cart-hd">
+    <div>
+      <div class="cart-hd-t">Marketplace cart</div>
+      <div class="cart-hd-s" id="cart-hd-s">0 items across 0 delivery groups</div>
+    </div>
+    <button class="cart-x" onclick="closeCart()">x</button>
+  </div>
+  <div class="cart-items" id="cart-items-wrap"></div>
+  <div class="cart-ft" id="cart-ft" style="display:none">
+    <div class="cart-totals">
+      <div class="tot-row"><span>Subtotal</span><span id="cart-sub">$0.00</span></div>
+      <div class="tot-row"><span>Delivery</span><span>Calculated by shop</span></div>
+      <div class="tot-final"><span>Total</span><span id="cart-tot">$0.00</span></div>
+    </div>
+    <button class="checkout-btn" onclick="openCheckout()">Proceed to checkout</button>
+  </div>
+</aside>
+
+<div id="modal-root"></div>
+<div id="market-toast"></div>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+const API = "/api";
+const CART_STORAGE_KEY = "vsb_market_cart";
+const MARKET_TOKEN_KEY = "vsb_market_token";
+const CATEGORY_META = {
+  fastfood: {name:"Fast Food", badge:"FF"},
+  italian: {name:"Italian", badge:"IT"},
+  japanese: {name:"Japanese", badge:"JP"},
+  bakery: {name:"Bakery", badge:"BK"},
+  beverages: {name:"Beverages", badge:"BV"},
+  healthy: {name:"Healthy", badge:"HL"},
+  desserts: {name:"Desserts", badge:"DS"},
+  grocery: {name:"Grocery", badge:"GR"},
+  fashion: {name:"Fashion", badge:"FS"},
+  electronics: {name:"Electronics", badge:"EL"}
+};
+const DELIVERY_META = {
+  FOOD: {label:"Food delivery", eta:"30-45 min"},
+  INSTANT: {label:"Express delivery", eta:"10-20 min"},
+  SCHEDULED: {label:"Standard shipping", eta:"1-5 days"}
+};
+
+let ALL_PRODUCTS = [];
+let FILTERED = [];
+let CART = loadCart();
+let MARKET_USER = null;
+let activeCat = null;
+let activeDT = null;
+let activeSort = "default";
+let activeSearch = "";
+let activeSearchCategory = "";
+let searchTimer = null;
+let pendingCheckout = null;
+let selectedUpiApp = "gpay";
+let timerSecs = 6 * 3600 + 42 * 60 + 19;
+let autoRefreshHandle = null;
+let authMode = "login";
+
+window.addEventListener("DOMContentLoaded", init);
+
+async function init() {
+  updateAccountUi();
+  updateCart();
+  startTimer();
+  await restoreMarketplaceSession();
+  await loadMarketplace();
+  if (autoRefreshHandle) clearInterval(autoRefreshHandle);
+  autoRefreshHandle = setInterval(() => loadMarketplace(true), 30000);
+}
+
+function loadCart() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]");
+    return Array.isArray(parsed) ? parsed.filter(item => item && item.id && item.qty) : [];
+  } catch (_error) {
+    return [];
+  }
+}
+
+function saveCart() {
+  localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(CART));
+}
+
+function authHeaders(jsonBody) {
+  const headers = jsonBody ? {"Content-Type":"application/json"} : {};
+  const token = localStorage.getItem(MARKET_TOKEN_KEY);
+  if (token) headers.Authorization = "Bearer " + token;
+  return headers;
+}
+
+async function apiFetch(path, options = {}) {
+  const response = await fetch(API + path, options);
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || data.success === false) {
+    throw new Error(data.error || "Something went wrong");
+  }
+  return data;
+}
+
+async function restoreMarketplaceSession() {
+  const token = localStorage.getItem(MARKET_TOKEN_KEY);
+  if (!token) return;
+  try {
+    const data = await apiFetch("/marketplace/auth/me", {headers: authHeaders(false)});
+    MARKET_USER = data.customer || null;
+  } catch (_error) {
+    localStorage.removeItem(MARKET_TOKEN_KEY);
+    MARKET_USER = null;
+  }
+  updateAccountUi();
+}
+
+async function loadMarketplace(silent) {
+  activeSearchCategory = document.getElementById("search-cat-sel")?.value || activeSearchCategory || "";
+  const params = new URLSearchParams();
+  if (activeSearch.trim()) params.set("q", activeSearch.trim());
+  if (activeSearchCategory) params.set("category", activeSearchCategory);
+  try {
+    const data = await apiFetch("/marketplace/products" + (params.toString() ? "?" + params.toString() : ""));
+    ALL_PRODUCTS = data.products || [];
+    buildSearchCategories(data.stats?.categoryCounts || {});
+    syncCartWithCatalog();
+    buildTicker();
+    buildCatGrid();
+    renderDeals();
+    applyFilters();
+  } catch (error) {
+    if (!silent) {
+      document.getElementById("prod-grid").innerHTML = `<div class="empty-state" style="grid-column:1/-1">Unable to load marketplace data.<br>${escapeHtml(error.message)}</div>`;
+      showToast(error.message, true);
+    }
+  }
+}
+
+function buildSearchCategories(counts) {
+  const select = document.getElementById("search-cat-sel");
+  if (!select) return;
+  const categories = new Set(Object.keys(counts || {}));
+  if (activeSearchCategory) categories.add(activeSearchCategory);
+  const current = activeSearchCategory;
+  const options = ['<option value="">All departments</option>'].concat(
+    [...categories].sort().map(category => `<option value="${escapeAttr(category)}"${category === current ? " selected" : ""}>${escapeHtml(categoryName(category))}</option>`)
+  );
+  select.innerHTML = options.join("");
+}
+
+function buildTicker() {
+  const source = [...ALL_PRODUCTS].sort((a, b) => discountPercent(b) - discountPercent(a)).slice(0, 10);
+  const fallback = [
+    {title:"Live inventory from dashboard", badge:"SYNC"},
+    {title:"Guest checkout supported", badge:"GUEST"},
+    {title:"UPI checkout ready", badge:"UPI"},
+    {title:"Products grouped by delivery type", badge:"CART"}
+  ];
+  const items = source.length ? source.map(product => ({title: `${product.name} from ${product.shopName}`, badge: product.offer || "LIVE"})) : fallback;
+  const html = items.concat(items).map(item => `<div class="tick-item">${escapeHtml(item.title)} <span class="tick-badge">${escapeHtml(item.badge)}</span></div>`).join("");
+  document.getElementById("ticker").innerHTML = html;
+}
+
+function buildCatGrid() {
+  const counts = {};
+  ALL_PRODUCTS.forEach(product => {
+    const category = product.category || "other";
+    counts[category] = (counts[category] || 0) + 1;
+  });
+  const cards = [{id:"all", name:"All", badge:"ALL", count:ALL_PRODUCTS.length}].concat(
+    Object.keys(counts).sort().map(category => ({
+      id: category,
+      name: categoryName(category),
+      badge: categoryBadge(category),
+      count: counts[category]
+    }))
+  );
+  document.getElementById("cat-grid").innerHTML = cards.map(card => `
+    <button class="cat-card${(activeCat || "all") === card.id ? " on" : ""}" onclick="clickCat('${escapeAttr(card.id)}')">
+      <div class="cat-emo">${escapeHtml(card.badge)}</div>
+      <div class="cat-name">${escapeHtml(card.name)}</div>
+      <div class="cat-count">${card.count} product${card.count === 1 ? "" : "s"}</div>
+    </button>
+  `).join("");
+}
+
+function renderDeals() {
+  const deals = [...ALL_PRODUCTS].sort((a, b) => discountPercent(b) - discountPercent(a)).slice(0, 10);
+  document.getElementById("deals-scroll").innerHTML = deals.length ? deals.map(product => prodCardHTML(product)).join("") : `<div class="empty-state" style="min-width:100%">No live deals yet. Add offers from the dashboard to feature products here.</div>`;
+}
+
+function prodCardHTML(product) {
+  const save = Math.max(0, discountPercent(product));
+  const originalPrice = save ? (Number(product.price) * (1 + save / 100)) : 0;
+  const delivery = deliveryMeta(product.delivery);
+  return `
+    <article class="prod-card" onclick="openProduct('${escapeAttr(product.id)}')">
+      <div class="prod-img">
+        ${productVisual(product,68)}
+        ${product.offer ? `<div class="prod-badge">${escapeHtml(product.offer)}</div>` : ""}
+        <div class="prod-dt">${escapeHtml(delivery.short)}</div>
+      </div>
+      <div class="prod-body">
+        <div class="prod-price-row">
+          <div class="prod-price">${money(product.price)}</div>
+          ${originalPrice ? `<div class="prod-orig">${money(originalPrice)}</div>` : ""}
+        </div>
+        ${save ? `<div class="prod-save">Save ${save}%</div>` : `<div class="prod-save">Live from dashboard</div>`}
+        <div class="prod-name">${escapeHtml(product.name)}</div>
+        <div class="prod-shop">${escapeHtml(product.shopName)}</div>
+        <div class="prod-delivery">${escapeHtml(delivery.label)} - ${escapeHtml(delivery.eta)}</div>
+        <button class="add-cart-btn" onclick="event.stopPropagation();addToCart('${escapeAttr(product.id)}')">Add to cart</button>
+      </div>
+    </article>
+  `;
+}
+
+function renderProds(products) {
+  FILTERED = products;
+  const shopCount = new Set(products.map(product => product.shopId)).size;
+  document.getElementById("prods-sub").textContent = `${products.length} result${products.length === 1 ? "" : "s"} from ${shopCount} shop${shopCount === 1 ? "" : "s"}`;
+  if (!products.length) {
+    document.getElementById("prod-grid").innerHTML = `<div class="empty-state" style="grid-column:1/-1">No products found.<br>Try a different search, category, or delivery filter.</div>`;
+    return;
+  }
+  document.getElementById("prod-grid").innerHTML = products.map(product => prodCardHTML(product)).join("");
+}
+
+function applyFilters() {
+  let products = [...ALL_PRODUCTS];
+  if (activeCat) products = products.filter(product => (product.category || "") === activeCat);
+  if (activeDT) products = products.filter(product => (product.delivery || "") === activeDT);
+  if (activeSort === "low") products.sort((a, b) => Number(a.price) - Number(b.price));
+  else if (activeSort === "high") products.sort((a, b) => Number(b.price) - Number(a.price));
+  else if (activeSort === "disc") products.sort((a, b) => discountPercent(b) - discountPercent(a));
+  else products.sort((a, b) => (discountPercent(b) - discountPercent(a)) || String(b.updated_at || "").localeCompare(String(a.updated_at || "")));
+  document.getElementById("prods-title").textContent = activeCat ? categoryName(activeCat) : "All Products";
+  renderProds(products);
+}
+
+function clickCat(categoryId) {
+  activeCat = categoryId === "all" ? null : categoryId;
+  syncCategoryButtons();
+  buildCatGrid();
+  applyFilters();
+  scrollToProducts();
+}
+
+function filterCat(categoryId, button) {
+  activeCat = categoryId === "all" || !categoryId ? null : categoryId;
+  syncCategoryButtons(button);
+  buildCatGrid();
+  applyFilters();
+  scrollToProducts();
+}
+
+function syncCategoryButtons(activeButton) {
+  document.querySelectorAll(".nav2-item[data-category]").forEach(button => {
+    const value = button.dataset.category || "";
+    button.classList.toggle("on", value === (activeCat || ""));
+  });
+  if (!activeCat) {
+    const allButton = document.getElementById("nav-all");
+    if (allButton) allButton.classList.add("on");
+  }
+  if (activeButton) {
+    document.querySelectorAll(".nav2-item[data-category]").forEach(button => button.classList.remove("on"));
+    activeButton.classList.add("on");
+  }
+}
+
+function filterDelivery(delivery) {
+  activeDT = delivery || null;
+  syncDeliveryButtons();
+  applyFilters();
+  scrollToProducts();
+}
+
+function filterDeliveryChip(delivery, button) {
+  activeDT = delivery || null;
+  syncDeliveryButtons(button);
+  applyFilters();
+}
+
+function syncDeliveryButtons(activeButton) {
+  document.querySelectorAll(".filter-chip[data-delivery]").forEach(button => {
+    const value = button.dataset.delivery || "";
+    button.classList.toggle("on", value === (activeDT || ""));
+  });
+  if (!activeDT) {
+    const first = document.querySelector('.filter-chip[data-delivery=""]');
+    if (first) first.classList.add("on");
+  }
+  if (activeButton) {
+    document.querySelectorAll(".filter-chip[data-delivery]").forEach(button => button.classList.remove("on"));
+    activeButton.classList.add("on");
+  }
+}
+
+function sortProds(sortValue) {
+  activeSort = sortValue || "default";
+  applyFilters();
+}
+
+function doSearch(query) {
+  activeSearch = query || "";
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => loadMarketplace(), 250);
+}
+
+function triggerSearch() {
+  clearTimeout(searchTimer);
+  activeSearch = document.getElementById("search-input")?.value || "";
+  activeSearchCategory = document.getElementById("search-cat-sel")?.value || "";
+  loadMarketplace();
+}
+
+function scrollToDeals() {
+  document.getElementById("deals-section").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function scrollToProducts() {
+  document.getElementById("products-section").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function openProduct(productId) {
+  const product = findProduct(productId);
+  if (!product) return;
+  const delivery = deliveryMeta(product.delivery);
+  openModal(`
+    <div class="modal-hd">
+      <div>
+        <div class="modal-title">${escapeHtml(product.name)}</div>
+        <div class="modal-sub">${escapeHtml(product.description || "Live inventory from " + product.shopName + ".")}</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">x</button>
+    </div>
+    <div class="modal-body">
+      <div class="checkout-grid">
+        <div class="summary-card" style="display:flex;flex-direction:column;align-items:flex-start;gap:14px">
+          ${productVisual(product,84)}
+          <div>
+            <div class="summary-title" style="margin-bottom:6px">${escapeHtml(product.shopName)}</div>
+            <div class="modal-sub" style="margin-top:0">${escapeHtml(product.shopTagline || "This product is coming directly from the live storefront data.")}</div>
+          </div>
+          <a class="mini-link" href="/store/${escapeAttr(product.shopSubdomain)}">Visit store</a>
+        </div>
+        <div class="summary-card">
+          <div class="summary-title">Product details</div>
+          <div class="summary-line"><span>Price</span><strong>${money(product.price)}</strong></div>
+          <div class="summary-line"><span>Delivery</span><strong>${escapeHtml(delivery.label)}</strong></div>
+          <div class="summary-line"><span>ETA</span><strong>${escapeHtml(delivery.eta)}</strong></div>
+          <div class="summary-line"><span>Category</span><strong>${escapeHtml(categoryName(product.category))}</strong></div>
+          ${product.offer ? `<div class="summary-line"><span>Offer</span><strong>${escapeHtml(product.offer)}</strong></div>` : ""}
+        </div>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn" onclick="closeModal()">Close</button>
+      <button class="btn btn-pri" onclick="addToCart('${escapeAttr(product.id)}');closeModal()">Add to cart</button>
+    </div>
+  `, 760);
+}
+function buildCartItem(product, quantity) {
+  return {
+    id: product.id,
+    name: product.name,
+    price: Number(product.price || 0),
+    qty: quantity || 1,
+    delivery: product.delivery || "FOOD",
+    shopId: product.shopId || product.shop_id,
+    shopName: product.shopName || "",
+    shopSubdomain: product.shopSubdomain || "",
+    category: product.category || product.shopCategory || "",
+    description: product.description || "",
+    offer: product.offer || "",
+    imageUrl: product.imageUrl || product.image_url || "",
+    emoji: productEmoji(product),
+    mark: productMark(product)
+  };
+}
+
+function findProduct(productId) {
+  return ALL_PRODUCTS.find(product => product.id === productId) || CART.find(product => product.id === productId) || null;
+}
+
+function addToCart(productId) {
+  const product = findProduct(productId);
+  if (!product) {
+    showToast("That product is no longer available.", true);
+    return;
+  }
+  const existing = CART.find(item => item.id === productId);
+  if (existing) existing.qty += 1;
+  else CART.push(buildCartItem(product, 1));
+  saveCart();
+  updateCart();
+  showCartIndicator();
+}
+
+function changeQty(productId, delta) {
+  const item = CART.find(entry => entry.id === productId);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) CART = CART.filter(entry => entry.id !== productId);
+  saveCart();
+  updateCart();
+}
+
+function syncCartWithCatalog() {
+  const catalog = new Map(ALL_PRODUCTS.map(product => [product.id, product]));
+  CART = CART.map(item => {
+    const fresh = catalog.get(item.id);
+    return fresh ? buildCartItem(fresh, item.qty) : item;
+  });
+  saveCart();
+  updateCart();
+}
+
+function groupCartItems() {
+  const groups = {};
+  CART.forEach(item => {
+    const delivery = item.delivery || "FOOD";
+    const shopKey = item.shopSubdomain || item.shopId || item.id;
+    if (!groups[delivery]) groups[delivery] = {delivery, shops:{}, subtotal:0, qty:0};
+    if (!groups[delivery].shops[shopKey]) {
+      groups[delivery].shops[shopKey] = {shopName:item.shopName || "Shop", shopSubdomain:item.shopSubdomain || "", subtotal:0, items:[]};
+    }
+    groups[delivery].shops[shopKey].items.push(item);
+    groups[delivery].shops[shopKey].subtotal += item.price * item.qty;
+    groups[delivery].subtotal += item.price * item.qty;
+    groups[delivery].qty += item.qty;
+  });
+  return Object.values(groups).sort((a, b) => deliveryRank(a.delivery) - deliveryRank(b.delivery)).map(group => ({...group, shops:Object.values(group.shops)}));
+}
+
+function updateCart() {
+  const count = CART.reduce((sum, item) => sum + item.qty, 0);
+  const total = CART.reduce((sum, item) => sum + (item.price * item.qty), 0);
+  document.getElementById("cart-count").textContent = count;
+  document.getElementById("ci-cnt").textContent = count;
+  document.getElementById("cart-sub").textContent = money(total);
+  document.getElementById("cart-tot").textContent = money(total);
+  const groups = groupCartItems();
+  document.getElementById("cart-hd-s").textContent = `${count} item${count === 1 ? "" : "s"} across ${groups.length} delivery group${groups.length === 1 ? "" : "s"}`;
+  const wrap = document.getElementById("cart-items-wrap");
+  const footer = document.getElementById("cart-ft");
+  if (!count) {
+    wrap.innerHTML = `<div class="cart-empty">Your marketplace cart is empty.<br>Add live products from any shop to get started.</div>`;
+    footer.style.display = "none";
+    return;
+  }
+  wrap.innerHTML = groups.map(group => `
+    <div class="delivery-block">
+      <div class="delivery-title">
+        <span class="delivery-pill">${escapeHtml(deliveryMeta(group.delivery).label)}</span>
+        <span>${money(group.subtotal)}</span>
+      </div>
+      ${group.shops.map(shop => `
+        <div class="delivery-shop">
+          <div class="delivery-shop-row">
+            <a class="shop-link" href="${shop.shopSubdomain ? "/store/" + encodeURIComponent(shop.shopSubdomain) : "#"}">${escapeHtml(shop.shopName)}</a>
+            <span>${money(shop.subtotal)}</span>
+          </div>
+          ${shop.items.map(item => `
+            <div class="cart-item">
+              <div class="cart-mark">${escapeHtml(item.mark || "PR")}</div>
+              <div>
+                <div class="ci-name">${escapeHtml(item.name)}</div>
+                <div class="ci-meta">${money(item.price)} each</div>
+                <div class="ci-qty">
+                  <button class="qty-btn" onclick="changeQty('${escapeAttr(item.id)}',-1)">-</button>
+                  <span class="qty-v">${item.qty}</span>
+                  <button class="qty-btn" onclick="changeQty('${escapeAttr(item.id)}',1)">+</button>
+                </div>
+              </div>
+              <div class="ci-tot">${money(item.price * item.qty)}</div>
+            </div>
+          `).join("")}
+        </div>
+      `).join("")}
+    </div>
+  `).join("");
+  footer.style.display = "block";
+}
+
+function openCart() {
+  document.getElementById("cart-panel").classList.add("open");
+  document.getElementById("cart-ov").classList.add("open");
+}
+
+function closeCart() {
+  document.getElementById("cart-panel").classList.remove("open");
+  document.getElementById("cart-ov").classList.remove("open");
+}
+
+function showCartIndicator() {
+  const indicator = document.getElementById("cart-indicator");
+  indicator.style.display = "flex";
+  clearTimeout(indicator._timeout);
+  indicator._timeout = setTimeout(() => { indicator.style.display = "none"; }, 3500);
+}
+
+function hideCartIndicator() {
+  document.getElementById("cart-indicator").style.display = "none";
+}
+
+function openCheckout() {
+  if (!CART.length) {
+    showToast("Add products before checkout.", true);
+    return;
+  }
+  const groups = groupCartItems();
+  const total = CART.reduce((sum, item) => sum + (item.price * item.qty), 0);
+  openModal(`
+    <div class="modal-hd">
+      <div>
+        <div class="modal-title">Marketplace checkout</div>
+        <div class="modal-sub">Guest checkout is allowed. Sign in only if you want your marketplace order history saved under one account.</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">x</button>
+    </div>
+    <div class="modal-body">
+      <div class="checkout-grid">
+        <div>
+          ${MARKET_USER ? `<div class="inline-note">Signed in as ${escapeHtml(MARKET_USER.name)}. Your email and phone can still be edited for this order.</div>` : `<div class="inline-note">You can continue as a guest. If you create a marketplace account, your orders will also appear in the Account and Orders views.</div>`}
+          <div class="field"><label for="co-name">Name</label><input id="co-name" value="${escapeAttr(MARKET_USER?.name || "")}" placeholder="Rahul Sharma"></div>
+          <div class="field"><label for="co-email">Email</label><input id="co-email" type="email" value="${escapeAttr(MARKET_USER?.email || "")}" placeholder="rahul@email.com"></div>
+          <div class="field"><label for="co-phone">Phone</label><input id="co-phone" value="${escapeAttr(MARKET_USER?.phone || "")}" placeholder="+91 98765 43210"></div>
+          <div class="field"><label for="co-address">Delivery address</label><textarea id="co-address" placeholder="House no, street, area, city, pin code"></textarea></div>
+          <div class="field" style="margin-bottom:0"><label for="co-notes">Notes</label><textarea id="co-notes" placeholder="Optional notes for shop instructions or delivery preferences"></textarea></div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-title">Order summary</div>
+          ${checkoutSummaryHtml(groups)}
+          <div class="summary-total"><span>Total</span><strong>${money(total)}</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn" onclick="closeModal()">Back</button>
+      <button class="btn btn-pri" id="checkout-submit-btn" onclick="submitCheckout()">Continue to UPI</button>
+    </div>
+  `, 920);
+}
+
+document.addEventListener("click", event => {
+  const control = event.target.closest("[data-market-cart-action]");
+  if (!control) return;
+  event.preventDefault();
+  event.stopPropagation();
+  const action = control.getAttribute("data-market-cart-action");
+  const productId = control.getAttribute("data-id") || "";
+  if (action === "increase") changeQty(productId, 1);
+  else if (action === "decrease") changeQty(productId, -1);
+  else if (action === "remove") removeFromCart(productId);
+  else if (action === "clear") clearCart();
+});
+
+function updateCart() {
+  const count = CART.reduce((sum, item) => sum + item.qty, 0);
+  const totals = calculateMarketplaceTotals();
+  document.getElementById("cart-count").textContent = count;
+  document.getElementById("ci-cnt").textContent = count;
+  document.getElementById("cart-sub").textContent = money(totals.subtotal);
+  document.getElementById("cart-tot").textContent = money(totals.total);
+  const groups = totals.groups;
+  document.getElementById("cart-hd-s").textContent = `${count} item${count === 1 ? "" : "s"} across ${groups.length} delivery group${groups.length === 1 ? "" : "s"}`;
+  const wrap = document.getElementById("cart-items-wrap");
+  const footer = document.getElementById("cart-ft");
+  if (!count) {
+    wrap.innerHTML = `<div class="cart-empty">Your marketplace cart is empty.<br>Add live products from any shop to get started.</div>`;
+    footer.style.display = "none";
+    return;
+  }
+  wrap.innerHTML = `<div style="display:flex;justify-content:flex-end;margin-bottom:10px"><button type="button" class="btn btn-sm" data-market-cart-action="clear">Clear cart</button></div>` + groups.map(group => `
+    <div class="delivery-block">
+      <div class="delivery-title">
+        <span class="delivery-pill">${escapeHtml(deliveryMeta(group.delivery).label)}</span>
+        <span>${money(group.subtotal)}</span>
+      </div>
+      ${group.shops.map(shop => `
+        <div class="delivery-shop">
+          <div class="delivery-shop-row">
+            <a class="shop-link" href="${shop.shopSubdomain ? "/store/" + encodeURIComponent(shop.shopSubdomain) : "#"}">${escapeHtml(shop.shopName)}</a>
+            <span>${money(shop.subtotal)}</span>
+          </div>
+          <div style="font-size:11px;color:var(--hint);margin-bottom:8px">Delivery fee ${money(Number(shop.items[0]?.deliveryFee || 0))}</div>
+          ${shop.items.map(item => `
+            <div class="cart-item">
+              <div class="cart-mark">${item.imageUrl ? `<img src="${escapeAttr(item.imageUrl)}" alt="${escapeAttr(item.name)}" style="width:52px;height:52px;border-radius:14px;object-fit:cover">` : escapeHtml(item.mark || "PR")}</div>
+              <div>
+                <div class="ci-name">${escapeHtml(item.name)}</div>
+                <div class="ci-meta">${money(item.price)} each · ${escapeHtml(item.category || "General")}</div>
+                <div class="ci-qty">
+                  <button type="button" class="qty-btn" data-market-cart-action="decrease" data-id="${escapeAttr(item.id)}">-</button>
+                  <span class="qty-v">${item.qty}</span>
+                  <button type="button" class="qty-btn" data-market-cart-action="increase" data-id="${escapeAttr(item.id)}">+</button>
+                  <button type="button" class="btn btn-sm" data-market-cart-action="remove" data-id="${escapeAttr(item.id)}">Remove</button>
+                </div>
+              </div>
+              <div class="ci-tot">${money(item.price * item.qty)}</div>
+            </div>
+          `).join("")}
+        </div>
+      `).join("")}
+    </div>
+  `).join("");
+  footer.innerHTML = `
+    <div class="cart-totals">
+      <div class="tot-row"><span>Subtotal</span><span>${money(totals.subtotal)}</span></div>
+      <div class="tot-row"><span>Delivery</span><span>${money(totals.deliveryFee)}</span></div>
+      ${MARKET_COUPON ? `<div class="tot-row"><span>Coupon ${escapeHtml(MARKET_COUPON.code)}</span><span style="color:#166534">-${money(totals.discount)}</span></div>` : ""}
+      <div class="tot-final"><span>Total</span><span>${money(totals.total)}</span></div>
+    </div>
+    <button class="checkout-btn" onclick="openCheckout()">Proceed to checkout</button>
+  `;
+  footer.style.display = "block";
+}
+
+function checkoutSummaryHtml(groups) {
+  return groups.map(group => `
+    <div class="summary-section">
+      <div class="summary-line"><span>${escapeHtml(deliveryMeta(group.delivery).label)}</span><strong>${money(group.subtotal)}</strong></div>
+      ${group.shops.map(shop => `<div class="summary-line" style="margin-left:6px"><span>${escapeHtml(shop.shopName)}</span><span>${shop.items.reduce((sum, item) => sum + item.qty, 0)} item(s)</span></div>`).join("")}
+    </div>
+  `).join("");
+}
+
+async function submitCheckout() {
+  const name = document.getElementById("co-name")?.value.trim();
+  const email = document.getElementById("co-email")?.value.trim();
+  const phone = document.getElementById("co-phone")?.value.trim();
+  const address = document.getElementById("co-address")?.value.trim();
+  const notes = document.getElementById("co-notes")?.value.trim() || "";
+  if (!name || !email || !phone || !address) {
+    showToast("Name, email, phone, and address are required.", true);
+    return;
+  }
+  const button = document.getElementById("checkout-submit-btn");
+  if (button) {
+    button.disabled = true;
+    button.textContent = "Creating orders...";
+  }
+  try {
+    const data = await apiFetch("/marketplace/checkout", {
+      method: "POST",
+      headers: authHeaders(true),
+      body: JSON.stringify({
+        customer_name: name,
+        customer_email: email,
+        phone,
+        address,
+        notes,
+        items: CART.map(item => ({product_id: item.id, quantity: item.qty}))
+      })
+    });
+    pendingCheckout = data.checkout;
+    selectedUpiApp = "gpay";
+    openUpiPaymentModal();
+  } catch (error) {
+    showToast(error.message, true);
+    if (button) {
+      button.disabled = false;
+      button.textContent = "Continue to UPI";
+    }
+  }
+}
+
+function openUpiPaymentModal() {
+  if (!pendingCheckout) return;
+  openModal(`
+    <div class="modal-hd">
+      <div>
+        <div class="modal-title">Pay with UPI</div>
+        <div class="modal-sub">Your marketplace cart has already been split into shop orders. Payment will confirm them together.</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">x</button>
+    </div>
+    <div class="modal-body">
+      <div class="checkout-grid">
+        <div>
+          <div class="summary-card" style="margin-bottom:14px">
+            <div class="summary-title">Choose a UPI app</div>
+            <div class="upi-apps">
+              ${renderUpiApp("gpay","Google Pay")}
+              ${renderUpiApp("phonepe","PhonePe")}
+              ${renderUpiApp("paytm","Paytm")}
+              ${renderUpiApp("bhim","BHIM")}
+            </div>
+            <div class="upi-hint">If Razorpay test keys are configured, the button below opens Razorpay checkout with only UPI enabled. When keys are missing, demo mode will simulate a successful UPI payment so you can test the full flow locally.</div>
+            <div id="upi-processing-wrap"></div>
+          </div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-title">Checkout ${escapeHtml(pendingCheckout.id)}</div>
+          ${pendingCheckout.deliveryGroups.map(group => `
+            <div class="summary-section">
+              <div class="summary-line"><span>${escapeHtml(group.deliveryLabel)}</span><strong>${money(group.subtotal)}</strong></div>
+              <div class="summary-line"><span>${escapeHtml(group.shopName)}</span><span>${escapeHtml(group.orderId)}</span></div>
+            </div>
+          `).join("")}
+          <div class="summary-total"><span>Total</span><strong>${money(pendingCheckout.total)}</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn" onclick="openCheckout()">Back</button>
+      <button class="btn btn-pri" id="upi-pay-btn" onclick="startUpiPayment()">Pay now</button>
+    </div>
+  `, 920);
+}
+
+function renderUpiApp(id, label) {
+  return `<button class="upi-app${selectedUpiApp === id ? " on" : ""}" onclick="selectUpiApp('${escapeAttr(id)}')">${escapeHtml(label)}</button>`;
+}
+
+function selectUpiApp(appId) {
+  selectedUpiApp = appId;
+  openUpiPaymentModal();
+}
+
+async function startUpiPayment() {
+  if (!pendingCheckout) return;
+  const payButton = document.getElementById("upi-pay-btn");
+  const processingWrap = document.getElementById("upi-processing-wrap");
+  if (payButton) {
+    payButton.disabled = true;
+    payButton.textContent = "Starting UPI...";
+  }
+  if (processingWrap) processingWrap.innerHTML = `<div class="processing"><div class="spinner"></div><span>Preparing UPI checkout for ${escapeHtml(selectedUpiApp.toUpperCase())}</span></div>`;
+  try {
+    const paymentData = await apiFetch("/marketplace/payment/create-order", {
+      method: "POST",
+      headers: authHeaders(true),
+      body: JSON.stringify({checkout_id: pendingCheckout.id})
+    });
+    if (window.Razorpay && paymentData.key_id && paymentData.key_id !== "rzp_test_DEMO") {
+      const options = {
+        key: paymentData.key_id,
+        amount: paymentData.amount,
+        currency: paymentData.currency || "INR",
+        name: "VirtualShop Marketplace",
+        description: `Checkout ${pendingCheckout.id}`,
+        order_id: paymentData.razorpay_order_id,
+        handler: async function(response) {
+          await verifyUpiPayment(response.razorpay_payment_id, response.razorpay_order_id, response.razorpay_signature);
+        },
+        prefill: {
+          name: pendingCheckout.customerName,
+          email: pendingCheckout.customerEmail,
+          contact: pendingCheckout.phone
+        },
+        notes: {address: pendingCheckout.address},
+        theme: {color: "#f90"},
+        config: {
+          display: {
+            blocks: {upi: {name: "Pay with UPI", instruments: [{method:"upi"}]}},
+            sequence: ["block.upi"],
+            preferences: {show_default_blocks: false}
+          }
+        },
+        modal: {ondismiss: function() { showToast("UPI payment was cancelled.", true); }}
+      };
+      const razorpay = new Razorpay(options);
+      razorpay.on("payment.failed", function(response) {
+        const message = response?.error?.description || "Payment failed";
+        showToast(message, true);
+      });
+      razorpay.open();
+      return;
+    }
+    await delay(900);
+    await verifyUpiPayment("pay_mock_" + Date.now(), paymentData.razorpay_order_id, "mock_sig_" + Date.now());
+  } catch (error) {
+    showToast(error.message, true);
+    if (payButton) {
+      payButton.disabled = false;
+      payButton.textContent = "Pay now";
+    }
+    if (processingWrap) processingWrap.innerHTML = "";
+  }
+}
+
+async function verifyUpiPayment(paymentId, razorpayOrderId, signature) {
+  const result = await apiFetch("/marketplace/payment/verify", {
+    method: "POST",
+    headers: authHeaders(true),
+    body: JSON.stringify({
+      checkout_id: pendingCheckout.id,
+      razorpay_payment_id: paymentId,
+      razorpay_order_id: razorpayOrderId,
+      razorpay_signature: signature
+    })
+  });
+  const checkout = result.checkout;
+  const orders = result.orders || [];
+  CART = [];
+  saveCart();
+  updateCart();
+  closeCart();
+  hideCartIndicator();
+  pendingCheckout = null;
+  showSuccess(checkout, orders);
+}
+
+function showSuccess(checkout, orders) {
+  openModal(`
+    <div class="modal-body success-wrap" style="padding-top:28px">
+      <div class="success-badge">UPI payment confirmed</div>
+      <div class="modal-title" style="margin-bottom:8px">Order placed successfully</div>
+      <div class="modal-sub">The marketplace split your cart into ${orders.length} shop order${orders.length === 1 ? "" : "s"} so each dashboard receives the correct delivery queue.</div>
+      <div class="success-orders">
+        ${orders.map(order => `
+          <div class="success-order">
+            <div class="summary-line"><span>${escapeHtml(order.id)}</span><strong>${money(order.total)}</strong></div>
+            <div class="summary-line"><span>${escapeHtml(order.delivery)}</span><span>${escapeHtml(order.paymentStatus)}</span></div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn" onclick="closeModal()">Continue shopping</button>
+      ${MARKET_USER ? `<button class="btn btn-pri" onclick="closeModal();openOrdersModal()">View my orders</button>` : ""}
+    </div>
+  `, 680);
+  showToast(`Payment completed for ${checkout.id}`);
+}
+function openAccountModal(mode) {
+  if (MARKET_USER) {
+    openModal(`
+      <div class="modal-hd">
+        <div>
+          <div class="modal-title">Marketplace account</div>
+          <div class="modal-sub">This account is only for the marketplace. Shop owner dashboard login stays separate.</div>
+        </div>
+        <button class="modal-close" onclick="closeModal()">x</button>
+      </div>
+      <div class="modal-body">
+        <div class="account-card">
+          <div class="account-row"><div class="account-k">Name</div><div class="account-v">${escapeHtml(MARKET_USER.name)}</div></div>
+          <div class="account-row"><div class="account-k">Email</div><div class="account-v">${escapeHtml(MARKET_USER.email)}</div></div>
+          <div class="account-row"><div class="account-k">Phone</div><div class="account-v">${escapeHtml(MARKET_USER.phone || "-")}</div></div>
+        </div>
+      </div>
+      <div class="modal-ft">
+        <button class="btn" onclick="openOrdersModal()">My orders</button>
+        <button class="btn btn-pri" onclick="logoutMarketplaceUser()">Log out</button>
+      </div>
+    `, 520);
+    return;
+  }
+  authMode = mode || authMode || "login";
+  renderAccountModal();
+}
+
+function renderAccountModal() {
+  openModal(`
+    <div class="modal-hd">
+      <div>
+        <div class="modal-title">Marketplace account</div>
+        <div class="modal-sub">Browse as a guest or create an account to view saved marketplace orders.</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">x</button>
+    </div>
+    <div class="modal-body">
+      <div class="auth-tabs">
+        <button class="auth-tab${authMode === "login" ? " on" : ""}" onclick="setAuthMode('login')">Sign in</button>
+        <button class="auth-tab${authMode === "register" ? " on" : ""}" onclick="setAuthMode('register')">Create account</button>
+      </div>
+      <div class="inline-note">Guest browsing and guest checkout both stay available even if you skip this step.</div>
+      ${authMode === "login" ? `
+        <div class="field"><label for="auth-email">Email</label><input id="auth-email" type="email" placeholder="owner@email.com"></div>
+        <div class="field"><label for="auth-password">Password</label><input id="auth-password" type="password" placeholder="Minimum 8 characters"></div>
+      ` : `
+        <div class="field"><label for="auth-name">Full name</label><input id="auth-name" placeholder="Rahul Sharma"></div>
+        <div class="field"><label for="auth-email">Email</label><input id="auth-email" type="email" placeholder="rahul@email.com"></div>
+        <div class="field"><label for="auth-phone">Phone</label><input id="auth-phone" placeholder="+91 98765 43210"></div>
+        <div class="field"><label for="auth-password">Password</label><input id="auth-password" type="password" placeholder="Minimum 8 characters"></div>
+      `}
+    </div>
+    <div class="modal-ft">
+      <button class="btn" onclick="closeModal()">Close</button>
+      <button class="btn btn-pri" onclick="submitMarketplaceAuth()">${authMode === "login" ? "Sign in" : "Create account"}</button>
+    </div>
+  `, 560);
+}
+
+function setAuthMode(mode) {
+  authMode = mode;
+  renderAccountModal();
+}
+
+async function submitMarketplaceAuth() {
+  const email = document.getElementById("auth-email")?.value.trim();
+  const password = document.getElementById("auth-password")?.value.trim();
+  if (!email || !password) {
+    showToast("Email and password are required.", true);
+    return;
+  }
+  try {
+    const payload = authMode === "login"
+      ? {email, password}
+      : {name: document.getElementById("auth-name")?.value.trim(), email, phone: document.getElementById("auth-phone")?.value.trim(), password};
+    const data = await apiFetch(authMode === "login" ? "/marketplace/auth/login" : "/marketplace/auth/register", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify(payload)
+    });
+    localStorage.setItem(MARKET_TOKEN_KEY, data.token);
+    MARKET_USER = data.customer || null;
+    updateAccountUi();
+    closeModal();
+    showToast(authMode === "login" ? "Signed in successfully." : "Marketplace account created.");
+  } catch (error) {
+    showToast(error.message, true);
+  }
+}
+
+async function logoutMarketplaceUser() {
+  try {
+    await apiFetch("/marketplace/auth/logout", {method:"POST", headers: authHeaders(false)});
+  } catch (_error) {}
+  localStorage.removeItem(MARKET_TOKEN_KEY);
+  MARKET_USER = null;
+  updateAccountUi();
+  closeModal();
+  showToast("Signed out.");
+}
+
+function updateAccountUi() {
+  const top = document.getElementById("nav-account-top");
+  const bottom = document.getElementById("nav-account-bot");
+  if (!top || !bottom) return;
+  if (MARKET_USER) {
+    top.textContent = "Hello, " + firstName(MARKET_USER.name);
+    bottom.textContent = "Marketplace account";
+  } else {
+    top.textContent = "Browse as";
+    bottom.textContent = "Guest";
+  }
+}
+
+async function openOrdersModal() {
+  if (!MARKET_USER) {
+    openModal(`
+      <div class="modal-hd">
+        <div>
+          <div class="modal-title">Marketplace orders</div>
+          <div class="modal-sub">Guest browsing stays open, but order history needs a marketplace account.</div>
+        </div>
+        <button class="modal-close" onclick="closeModal()">x</button>
+      </div>
+      <div class="modal-body"><div class="empty-state">Sign in or create a marketplace account to view your saved orders across shops.</div></div>
+      <div class="modal-ft">
+        <button class="btn" onclick="closeModal()">Close</button>
+        <button class="btn btn-pri" onclick="openAccountModal('login')">Sign in</button>
+      </div>
+    `, 540);
+    return;
+  }
+  try {
+    const data = await apiFetch("/marketplace/orders", {headers: authHeaders(false)});
+    const orders = data.orders || [];
+    openModal(`
+      <div class="modal-hd">
+        <div>
+          <div class="modal-title">Your marketplace orders</div>
+          <div class="modal-sub">These orders are matched from the email or phone number on your marketplace account.</div>
+        </div>
+        <button class="modal-close" onclick="closeModal()">x</button>
+      </div>
+      <div class="modal-body">
+        ${orders.length ? `
+          <div class="orders-list">
+            ${orders.map(order => `
+              <div class="order-card">
+                <div class="order-top">
+                  <div>
+                    <div class="order-id">${escapeHtml(order.id)}</div>
+                    <div class="order-shop">${escapeHtml(order.shopName)} | ${escapeHtml(order.items)}</div>
+                  </div>
+                  <div style="text-align:right">
+                    <div style="font-size:15px;font-weight:700">${money(order.total)}</div>
+                    <div style="font-size:11px;color:var(--hint);margin-top:4px">${escapeHtml(order.ago || "")}</div>
+                  </div>
+                </div>
+                <div class="order-meta">
+                  <span class="status-pill ${statusClass(order.status)}">${escapeHtml(order.status)}</span>
+                  <span class="status-pill ${statusClass(order.paymentStatus === "paid" ? "confirmed" : order.paymentStatus)}">${escapeHtml(order.paymentStatus)}</span>
+                  <a class="mini-link" href="/store/${escapeAttr(order.shopSubdomain)}">Open store</a>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        ` : `<div class="empty-state">No marketplace orders found for this account yet.</div>`}
+      </div>
+      <div class="modal-ft"><button class="btn" onclick="closeModal()">Close</button></div>
+    `, 820);
+  } catch (error) {
+    showToast(error.message, true);
+  }
+}
+
+function openModal(innerHtml, maxWidth) {
+  document.getElementById("modal-root").innerHTML = `
+    <div class="mover" onclick="if(event.target===this) closeModal()">
+      <div class="modal" style="${maxWidth ? `max-width:${maxWidth}px` : ""}">
+        ${innerHtml}
+      </div>
+    </div>
+  `;
+}
+
+function closeModal() {
+  document.getElementById("modal-root").innerHTML = "";
+}
+
+function showToast(message, isError) {
+  const toast = document.getElementById("market-toast");
+  toast.textContent = message;
+  toast.className = isError ? "on error" : "on";
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => { toast.className = ""; }, 2800);
+}
+
+function startTimer() {
+  setInterval(() => {
+    timerSecs = Math.max(0, timerSecs - 1);
+    const hours = Math.floor(timerSecs / 3600);
+    const minutes = Math.floor((timerSecs % 3600) / 60);
+    const seconds = timerSecs % 60;
+    document.getElementById("timer").textContent = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+  }, 1000);
+}
+
+function pad(value) { return String(value).padStart(2, "0"); }
+function categoryName(category) { return CATEGORY_META[category]?.name || humanize(category || "Other"); }
+function categoryBadge(category) { return CATEGORY_META[category]?.badge || humanize(category || "OT").slice(0, 2).toUpperCase(); }
+function deliveryMeta(delivery) { const meta = DELIVERY_META[delivery] || {label: humanize(delivery || "Delivery"), eta:"Varies"}; return {...meta, short: meta.label.replace(" delivery", "").replace(" shipping", "")}; }
+function deliveryRank(delivery) { return {FOOD:0, INSTANT:1, SCHEDULED:2}[delivery] ?? 99; }
+function productEmoji(product) {
+  if (product?.emoji) return product.emoji;
+  const delivery = String(product?.delivery || "").toUpperCase();
+  const category = String(product?.category || product?.shopCategory || "").toLowerCase();
+  if (delivery === "FOOD" || /food|burger|pizza|japanese|bakery|dessert/.test(category)) return "🍽️";
+  if (delivery === "INSTANT") return "⚡";
+  if (delivery === "SCHEDULED") return "📦";
+  if (/fashion|clothing/.test(category)) return "👕";
+  if (/tech|electronics/.test(category)) return "💻";
+  if (/beauty|cosmetic/.test(category)) return "💄";
+  if (/grocery|market/.test(category)) return "🛒";
+  return "🛍️";
+}
+function productMark(product) { return productEmoji(product); }
+function productVisual(product, size) {
+  const url = product.imageUrl || product.image_url || "";
+  const mark = escapeHtml(productMark(product));
+  const markSize = Math.max(16, Math.round(size * 0.28));
+  if (!url) {
+    return `<div class="prod-mark" style="width:${size}px;height:${size}px;border-radius:18px;font-size:${markSize}px">${mark}</div>`;
+  }
+  return `<div style="position:relative;width:${size}px;height:${size}px">
+    <img src="${escapeAttr(url)}" alt="${escapeAttr(product.name || "Product")}" style="width:${size}px;height:${size}px;border-radius:18px;object-fit:cover;display:block" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+    <div class="prod-mark" style="display:none;width:${size}px;height:${size}px;border-radius:18px;font-size:${markSize}px">${mark}</div>
+  </div>`;
+}
+function discountPercent(product) { const match = String(product.offer || "").match(/(\d+)/); return match ? Number(match[1]) : 0; }
+function money(value) { return "$" + Number(value || 0).toFixed(2); }
+function firstName(name) { return String(name || "").trim().split(/\s+/)[0] || "there"; }
+function humanize(value) { return String(value || "").replace(/[-_]+/g, " ").replace(/\b\w/g, char => char.toUpperCase()); }
+function statusClass(status) { const key = String(status || "").toLowerCase(); if (key.includes("paid") || key.includes("confirmed")) return "status-confirmed"; if (key.includes("delivered")) return "status-delivered"; if (key.includes("cancelled")) return "status-cancelled"; if (key.includes("pending")) return "status-pending"; return "status-default"; }
+function delay(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+function escapeHtml(value) { return String(value ?? "").replace(/[&<>\"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[char])); }
+function escapeAttr(value) { return escapeHtml(value).replace(/`/g, ""); }
+let MARKET_COUPON=null;
+let LAST_MARKET_ORDERS=[];
+
+window.addEventListener("DOMContentLoaded", enhanceMarketplaceUi);
+
+function enhanceMarketplaceUi() {
+  const sortSelect = document.querySelector(".sort-wrap select");
+  if (sortSelect) {
+    sortSelect.innerHTML = `
+      <option value="default">Featured</option>
+      <option value="new">Newest first</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
+      <option value="disc">Biggest discount</option>
+      <option value="popular">Most popular shops</option>
+      <option value="rating">Top rated shops</option>
+    `;
+    sortSelect.value = activeSort || "default";
+  }
+  if (!document.getElementById("nav-track-order")) {
+    const orders = document.querySelector(".nav1-orders");
+    if (orders?.parentNode) {
+      const track = document.createElement("div");
+      track.className = "nav1-orders";
+      track.id = "nav-track-order";
+      track.onclick = openTrackingModal;
+      track.innerHTML = `<div class="nav1-top">Track</div><div class="nav1-bot">Order</div>`;
+      orders.parentNode.insertBefore(track, orders.nextSibling);
+    }
+  }
+}
+
+function resetMarketplaceCoupon() {
+  MARKET_COUPON = null;
+}
+
+function buildCartItem(product, quantity) {
+  return {
+    id: product.id,
+    name: product.name,
+    price: Number(product.price || 0),
+    qty: quantity || 1,
+    delivery: product.delivery || "FOOD",
+    shopId: product.shopId || product.shop_id,
+    shopName: product.shopName || "",
+    shopSubdomain: product.shopSubdomain || "",
+    category: product.category || product.shopCategory || "",
+    description: product.description || "",
+    offer: product.offer || "",
+    imageUrl: product.imageUrl || product.image_url || "",
+    mark: productMark(product),
+    deliveryFee: Number(product.shopDeliveryFee || 0),
+    shopRating: Number(product.shopRating || 0),
+    shopPopularity: Number(product.shopPopularity || 0),
+    stockQuantity: Number(product.stockQuantity ?? product.stock_quantity ?? 0),
+    inStock: Boolean(product.inStock ?? product.in_stock ?? true)
+  };
+}
+
+function prodCardHTML(product) {
+  const save = Math.max(0, discountPercent(product));
+  const originalPrice = save ? (Number(product.price) * (1 + save / 100)) : 0;
+  const delivery = deliveryMeta(product.delivery);
+  return `
+    <article class="prod-card" onclick="openProduct('${escapeAttr(product.id)}')">
+      <div class="prod-img">
+        ${productVisual(product,68)}
+        ${product.offer ? `<div class="prod-badge">${escapeHtml(product.offer)}</div>` : ""}
+        <div class="prod-dt">${escapeHtml(delivery.short)}</div>
+      </div>
+      <div class="prod-body">
+        <div class="prod-price-row">
+          <div class="prod-price">${money(product.price)}</div>
+          ${originalPrice ? `<div class="prod-orig">${money(originalPrice)}</div>` : ""}
+        </div>
+        ${save ? `<div class="prod-save">Save ${save}%</div>` : `<div class="prod-save">Live from dashboard</div>`}
+        <div class="prod-name">${escapeHtml(product.name)}</div>
+        <div class="prod-shop">${escapeHtml(product.shopName)} · ${Number(product.shopRating || 4.8).toFixed(1)}★ · ${product.shopPopularity || 0} orders</div>
+        <div class="prod-delivery">${escapeHtml(delivery.label)} - ${escapeHtml(delivery.eta)}</div>
+        <button class="add-cart-btn" onclick="event.stopPropagation();addToCart('${escapeAttr(product.id)}')">Add to cart</button>
+      </div>
+    </article>
+  `;
+}
+
+function applyFilters() {
+  let products = [...ALL_PRODUCTS];
+  if (activeCat) products = products.filter(product => String(product.category || "").toLowerCase() === String(activeCat || "").toLowerCase());
+  if (activeDT) products = products.filter(product => (product.delivery || "") === activeDT);
+  if (activeSort === "low") products.sort((a, b) => Number(a.price) - Number(b.price));
+  else if (activeSort === "high") products.sort((a, b) => Number(b.price) - Number(a.price));
+  else if (activeSort === "disc") products.sort((a, b) => discountPercent(b) - discountPercent(a));
+  else if (activeSort === "popular") products.sort((a, b) => Number(b.shopPopularity || 0) - Number(a.shopPopularity || 0));
+  else if (activeSort === "rating") products.sort((a, b) => Number(b.shopRating || 0) - Number(a.shopRating || 0));
+  else if (activeSort === "new") products.sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
+  else products.sort((a, b) => (discountPercent(b) - discountPercent(a)) || String(b.updated_at || "").localeCompare(String(a.updated_at || "")));
+  document.getElementById("prods-title").textContent = activeCat ? categoryName(activeCat) : "All Products";
+  renderProds(products);
+}
+
+function openProduct(productId) {
+  const product = findProduct(productId);
+  if (!product) return;
+  const delivery = deliveryMeta(product.delivery);
+  openModal(`
+    <div class="modal-hd">
+      <div>
+        <div class="modal-title">${escapeHtml(product.name)}</div>
+        <div class="modal-sub">${escapeHtml(product.description || "Live inventory from " + product.shopName + ".")}</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">x</button>
+    </div>
+    <div class="modal-body">
+      <div class="checkout-grid">
+        <div class="summary-card" style="display:flex;flex-direction:column;align-items:flex-start;gap:14px">
+          ${productVisual(product,84)}
+          <div>
+            <div class="summary-title" style="margin-bottom:6px">${escapeHtml(product.shopName)}</div>
+            <div class="modal-sub" style="margin-top:0">${escapeHtml(product.shopTagline || "This product is coming directly from the live storefront data.")}</div>
+          </div>
+          <div class="summary-line"><span>Shop rating</span><strong>${Number(product.shopRating || 4.8).toFixed(1)}★</strong></div>
+          <div class="summary-line"><span>Orders served</span><strong>${product.shopPopularity || 0}</strong></div>
+          <a class="mini-link" href="/store/${escapeAttr(product.shopSubdomain)}">Visit store</a>
+        </div>
+        <div class="summary-card">
+          <div class="summary-title">Product details</div>
+          <div class="summary-line"><span>Price</span><strong>${money(product.price)}</strong></div>
+          <div class="summary-line"><span>Delivery</span><strong>${escapeHtml(delivery.label)}</strong></div>
+          <div class="summary-line"><span>ETA</span><strong>${escapeHtml(delivery.eta)}</strong></div>
+          <div class="summary-line"><span>Category</span><strong>${escapeHtml(categoryName(product.category))}</strong></div>
+          <div class="summary-line"><span>Delivery fee</span><strong>${money(product.shopDeliveryFee || 0)}</strong></div>
+          ${product.offer ? `<div class="summary-line"><span>Offer</span><strong>${escapeHtml(product.offer)}</strong></div>` : ""}
+        </div>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn" onclick="closeModal()">Close</button>
+      <button class="btn btn-pri" onclick="addToCart('${escapeAttr(product.id)}');closeModal()">Add to cart</button>
+    </div>
+  `, 760);
+}
+
+function addToCart(productId) {
+  const product = findProduct(productId);
+  if (!product) {
+    showToast("That product is no longer available.", true);
+    return;
+  }
+  if (!(product.inStock ?? product.in_stock ?? true) || Number(product.stockQuantity ?? product.stock_quantity ?? 0) <= 0) {
+    showToast("This product is currently out of stock.", true);
+    return;
+  }
+  const existing = CART.find(item => item.id === productId);
+  if (existing) {
+    if (existing.qty >= Number(product.stockQuantity ?? product.stock_quantity ?? 0)) {
+      showToast("You reached the available stock for this product.", true);
+      return;
+    }
+    existing.qty += 1;
+  } else CART.push(buildCartItem(product, 1));
+  resetMarketplaceCoupon();
+  saveCart();
+  updateCart();
+  showCartIndicator();
+}
+
+function removeFromCart(productId) {
+  CART = CART.filter(item => item.id !== productId);
+  resetMarketplaceCoupon();
+  saveCart();
+  updateCart();
+}
+
+function clearCart() {
+  CART = [];
+  resetMarketplaceCoupon();
+  saveCart();
+  updateCart();
+  closeCart();
+}
+
+function changeQty(productId, delta) {
+  const item = CART.find(entry => entry.id === productId);
+  if (!item) return;
+  const maxQty = Number(item.stockQuantity || 0);
+  if (delta > 0 && maxQty && item.qty >= maxQty) {
+    showToast("You reached the available stock for this product.", true);
+    return;
+  }
+  item.qty += delta;
+  if (item.qty <= 0) CART = CART.filter(entry => entry.id !== productId);
+  resetMarketplaceCoupon();
+  saveCart();
+  updateCart();
+}
+
+function calculateMarketplaceTotals() {
+  const groups = groupCartItems();
+  const subtotal = CART.reduce((sum, item) => sum + (item.price * item.qty), 0);
+  const deliveryFee = groups.reduce((sum, group) => sum + group.shops.reduce((shopSum, shop) => shopSum + Number(shop.items[0]?.deliveryFee || 0), 0), 0);
+  const discount = Number(MARKET_COUPON?.discountAmount || 0);
+  return {groups, subtotal, deliveryFee, discount, total: Math.max(subtotal - discount + deliveryFee, 0)};
+}
+
+function updateCart() {
+  const count = CART.reduce((sum, item) => sum + item.qty, 0);
+  const totals = calculateMarketplaceTotals();
+  document.getElementById("cart-count").textContent = count;
+  document.getElementById("ci-cnt").textContent = count;
+  document.getElementById("cart-sub").textContent = money(totals.subtotal);
+  document.getElementById("cart-tot").textContent = money(totals.total);
+  const groups = totals.groups;
+  document.getElementById("cart-hd-s").textContent = `${count} item${count === 1 ? "" : "s"} across ${groups.length} delivery group${groups.length === 1 ? "" : "s"}`;
+  const wrap = document.getElementById("cart-items-wrap");
+  const footer = document.getElementById("cart-ft");
+  if (!count) {
+    wrap.innerHTML = `<div class="cart-empty">Your marketplace cart is empty.<br>Add live products from any shop to get started.</div>`;
+    footer.style.display = "none";
+    return;
+  }
+  wrap.innerHTML = `<div style="display:flex;justify-content:flex-end;margin-bottom:10px"><button class="btn btn-sm" onclick="clearCart()">Clear cart</button></div>` + groups.map(group => `
+    <div class="delivery-block">
+      <div class="delivery-title">
+        <span class="delivery-pill">${escapeHtml(deliveryMeta(group.delivery).label)}</span>
+        <span>${money(group.subtotal)}</span>
+      </div>
+      ${group.shops.map(shop => `
+        <div class="delivery-shop">
+          <div class="delivery-shop-row">
+            <a class="shop-link" href="${shop.shopSubdomain ? "/store/" + encodeURIComponent(shop.shopSubdomain) : "#"}">${escapeHtml(shop.shopName)}</a>
+            <span>${money(shop.subtotal)}</span>
+          </div>
+          <div style="font-size:11px;color:var(--hint);margin-bottom:8px">Delivery fee ${money(Number(shop.items[0]?.deliveryFee || 0))}</div>
+          ${shop.items.map(item => `
+            <div class="cart-item">
+              <div class="cart-mark">${item.imageUrl ? `<img src="${escapeAttr(item.imageUrl)}" alt="${escapeAttr(item.name)}" style="width:52px;height:52px;border-radius:14px;object-fit:cover">` : escapeHtml(item.mark || "PR")}</div>
+              <div>
+                <div class="ci-name">${escapeHtml(item.name)}</div>
+                <div class="ci-meta">${money(item.price)} each · ${escapeHtml(item.category || "General")}</div>
+                <div class="ci-qty">
+                  <button class="qty-btn" onclick="changeQty('${escapeAttr(item.id)}',-1)">-</button>
+                  <span class="qty-v">${item.qty}</span>
+                  <button class="qty-btn" onclick="changeQty('${escapeAttr(item.id)}',1)">+</button>
+                  <button class="btn btn-sm" onclick="removeFromCart('${escapeAttr(item.id)}')">Remove</button>
+                </div>
+              </div>
+              <div class="ci-tot">${money(item.price * item.qty)}</div>
+            </div>
+          `).join("")}
+        </div>
+      `).join("")}
+    </div>
+  `).join("");
+  footer.innerHTML = `
+    <div class="cart-totals">
+      <div class="tot-row"><span>Subtotal</span><span>${money(totals.subtotal)}</span></div>
+      <div class="tot-row"><span>Delivery</span><span>${money(totals.deliveryFee)}</span></div>
+      ${MARKET_COUPON ? `<div class="tot-row"><span>Coupon ${escapeHtml(MARKET_COUPON.code)}</span><span style="color:#166534">-${money(totals.discount)}</span></div>` : ""}
+      <div class="tot-final"><span>Total</span><span>${money(totals.total)}</span></div>
+    </div>
+    <button class="checkout-btn" onclick="openCheckout()">Proceed to checkout</button>
+  `;
+  footer.style.display = "block";
+}
+
+function checkoutSummaryHtml(groups) {
+  return groups.map(group => `
+    <div class="summary-section">
+      <div class="summary-line"><span>${escapeHtml(deliveryMeta(group.delivery).label)}</span><strong>${money(group.subtotal)}</strong></div>
+      ${group.shops.map(shop => `<div class="summary-line" style="margin-left:6px"><span>${escapeHtml(shop.shopName)}</span><span>${shop.items.reduce((sum, item) => sum + item.qty, 0)} item(s) · fee ${money(Number(shop.items[0]?.deliveryFee || 0))}</span></div>`).join("")}
+    </div>
+  `).join("");
+}
+
+async function applyMarketplaceCoupon() {
+  const input = document.getElementById("co-coupon");
+  const code = input?.value.trim().toUpperCase();
+  if (!code) {
+    showToast("Enter a coupon code first.", true);
+    return;
+  }
+  const uniqueShops = [...new Map(CART.map(item => [item.shopId, item])).values()];
+  let discountAmount = 0;
+  let matched = 0;
+  for (const item of uniqueShops) {
+    const shopSubtotal = CART.filter(entry => entry.shopId === item.shopId).reduce((sum, entry) => sum + entry.price * entry.qty, 0);
+    try {
+      const result = await apiFetch("/discount-codes/apply", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({code, shop_id: item.shopId, subtotal: shopSubtotal})
+      });
+      discountAmount += Number(result.discountAmount || 0);
+      matched += 1;
+    } catch (_error) {}
+  }
+  if (!matched || discountAmount <= 0) {
+    showToast("That coupon did not match any shop in this cart.", true);
+    MARKET_COUPON = null;
+    return;
+  }
+  MARKET_COUPON = {code, discountAmount: Number(discountAmount.toFixed(2)), matched};
+  showToast(`Coupon ${code} applied.`);
+  openCheckout();
+}
+
+function clearMarketplaceCoupon() {
+  MARKET_COUPON = null;
+  const input = document.getElementById("co-coupon");
+  if (input) input.value = "";
+  openCheckout();
+}
+
+function openCheckout() {
+  if (!CART.length) {
+    showToast("Add products before checkout.", true);
+    return;
+  }
+  const totals = calculateMarketplaceTotals();
+  const groups = totals.groups;
+  openModal(`
+    <div class="modal-hd">
+      <div>
+        <div class="modal-title">Marketplace checkout</div>
+        <div class="modal-sub">Guest checkout is allowed. Sign in only if you want your marketplace order history saved under one account.</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">x</button>
+    </div>
+    <div class="modal-body">
+      <div class="checkout-grid">
+        <div>
+          ${MARKET_USER ? `<div class="inline-note">Signed in as ${escapeHtml(MARKET_USER.name)}. Your email and phone can still be edited for this order.</div>` : `<div class="inline-note">You can continue as a guest. If you create a marketplace account, your orders will also appear in the Account and Orders views.</div>`}
+          <div class="field"><label for="co-name">Name</label><input id="co-name" value="${escapeAttr(MARKET_USER?.name || "")}" placeholder="Rahul Sharma"></div>
+          <div class="field"><label for="co-email">Email</label><input id="co-email" type="email" value="${escapeAttr(MARKET_USER?.email || "")}" placeholder="rahul@email.com"></div>
+          <div class="field"><label for="co-phone">Phone</label><input id="co-phone" value="${escapeAttr(MARKET_USER?.phone || "")}" placeholder="+91 98765 43210"></div>
+          <div class="field"><label for="co-address">Delivery address</label><textarea id="co-address" placeholder="House no, street, area, city, pin code"></textarea></div>
+          <div class="field"><label for="co-coupon">Coupon code</label><div style="display:flex;gap:8px"><input id="co-coupon" value="${escapeAttr(MARKET_COUPON?.code || "")}" placeholder="Try a shop coupon"><button class="btn" type="button" onclick="applyMarketplaceCoupon()">Apply</button>${MARKET_COUPON?`<button class="btn" type="button" onclick="clearMarketplaceCoupon()">Clear</button>`:""}</div></div>
+          ${MARKET_COUPON ? `<div class="inline-note" style="margin-top:-2px">Coupon <strong>${escapeHtml(MARKET_COUPON.code)}</strong> is reducing this cart by ${money(MARKET_COUPON.discountAmount)}.</div>` : ""}
+          <div class="field" style="margin-bottom:0"><label for="co-notes">Notes</label><textarea id="co-notes" placeholder="Optional notes for shop instructions or delivery preferences"></textarea></div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-title">Order summary</div>
+          ${checkoutSummaryHtml(groups)}
+          <div class="summary-section">
+            <div class="summary-line"><span>Subtotal</span><strong>${money(totals.subtotal)}</strong></div>
+            <div class="summary-line"><span>Delivery</span><strong>${money(totals.deliveryFee)}</strong></div>
+            ${MARKET_COUPON ? `<div class="summary-line"><span>Coupon ${escapeHtml(MARKET_COUPON.code)}</span><strong style="color:#166534">-${money(totals.discount)}</strong></div>` : ""}
+          </div>
+          <div class="summary-total"><span>Total</span><strong>${money(totals.total)}</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn" onclick="openTrackingModal()">Track an order</button>
+      <button class="btn btn-pri" id="checkout-submit-btn" onclick="submitCheckout()">Continue to UPI</button>
+    </div>
+  `, 940);
+}
+
+async function submitCheckout() {
+  const name = document.getElementById("co-name")?.value.trim();
+  const email = document.getElementById("co-email")?.value.trim();
+  const phone = document.getElementById("co-phone")?.value.trim();
+  const address = document.getElementById("co-address")?.value.trim();
+  const notes = document.getElementById("co-notes")?.value.trim() || "";
+  if (!name || !email || !phone || !address) {
+    showToast("Name, email, phone, and address are required.", true);
+    return;
+  }
+  const button = document.getElementById("checkout-submit-btn");
+  if (button) {
+    button.disabled = true;
+    button.textContent = "Creating orders...";
+  }
+  try {
+    const data = await apiFetch("/marketplace/checkout", {
+      method: "POST",
+      headers: authHeaders(true),
+      body: JSON.stringify({
+        customer_name: name,
+        customer_email: email,
+        phone,
+        address,
+        notes,
+        couponCode: MARKET_COUPON?.code || document.getElementById("co-coupon")?.value.trim().toUpperCase() || "",
+        items: CART.map(item => ({product_id: item.id, quantity: item.qty}))
+      })
+    });
+    pendingCheckout = data.checkout;
+    selectedUpiApp = "gpay";
+    openUpiPaymentModal();
+  } catch (error) {
+    showToast(error.message, true);
+    if (button) {
+      button.disabled = false;
+      button.textContent = "Continue to UPI";
+    }
+  }
+}
+
+function showSuccess(checkout, orders) {
+  openModal(`
+    <div class="modal-body success-wrap" style="padding-top:28px">
+      <div class="success-badge">UPI payment confirmed</div>
+      <div class="modal-title" style="margin-bottom:8px">Order placed successfully</div>
+      <div class="modal-sub">The marketplace split your cart into ${orders.length} shop order${orders.length === 1 ? "" : "s"} so each dashboard receives the correct delivery queue.</div>
+      <div class="success-orders">
+        ${orders.map(order => `
+          <div class="success-order">
+            <div class="summary-line"><span>${escapeHtml(order.id)}</span><strong>${money(order.total)}</strong></div>
+            <div class="summary-line"><span>${escapeHtml(order.delivery)}</span><span>${escapeHtml(order.paymentStatus)}</span></div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn" onclick="closeModal()">Continue shopping</button>
+      <button class="btn" onclick="openTrackingModal('${escapeAttr(orders[0]?.id || "")}','${escapeAttr(checkout.phone || checkout.customerEmail || "")}')">Track order</button>
+      ${MARKET_USER ? `<button class="btn btn-pri" onclick="closeModal();openOrdersModal()">View my orders</button>` : ""}
+    </div>
+  `, 720);
+  showToast(`Payment completed for ${checkout.id}`);
+}
+
+function openTrackingModal(orderId, contactValue) {
+  openModal(`
+    <div class="modal-hd">
+      <div>
+        <div class="modal-title">Track your order</div>
+        <div class="modal-sub">Enter the order ID and the same phone number or email used during checkout.</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">x</button>
+    </div>
+    <div class="modal-body">
+      <div class="field"><label for="track-order-id">Order ID</label><input id="track-order-id" value="${escapeAttr(orderId || "")}" placeholder="ORD-XXXXXXX"></div>
+      <div class="field"><label for="track-contact">Phone or email</label><input id="track-contact" value="${escapeAttr(contactValue || MARKET_USER?.phone || MARKET_USER?.email || "")}" placeholder="+91 98765 43210 or email"></div>
+      <div id="track-result"></div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn" onclick="closeModal()">Close</button>
+      <button class="btn btn-pri" onclick="submitMarketplaceTracking()">Track order</button>
+    </div>
+  `, 620);
+}
+
+async function submitMarketplaceTracking() {
+  const orderId = document.getElementById("track-order-id")?.value.trim();
+  const contact = document.getElementById("track-contact")?.value.trim();
+  if (!orderId || !contact) {
+    showToast("Order ID and phone/email are required.", true);
+    return;
+  }
+  try {
+    const data = await apiFetch("/order-tracking", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({orderId, contact})
+    });
+    const order = data.order;
+    const timeline = data.timeline || [];
+    document.getElementById("track-result").innerHTML = `
+      <div class="summary-card">
+        <div class="summary-title">${escapeHtml(order.id)} · ${escapeHtml(order.status)}</div>
+        <div class="summary-line"><span>Shop</span><strong>${escapeHtml(data.shop?.name || "-")}</strong></div>
+        <div class="summary-line"><span>Total</span><strong>${money(order.total)}</strong></div>
+        <div class="summary-line"><span>Payment</span><strong>${escapeHtml(order.paymentStatus || order.payment_status)}</strong></div>
+        <div style="display:grid;gap:8px;margin-top:12px">${timeline.map(step => `<div style="display:flex;align-items:center;gap:8px;font-size:12px"><span style="width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:${step.done ? "#dcfce7" : "#f3f4f6"};color:${step.done ? "#166534" : "#6b7280"}">${step.done ? "✓" : "•"}</span><span>${escapeHtml(step.label)}</span></div>`).join("")}</div>
+      </div>
+    `;
+  } catch (error) {
+    showToast(error.message, true);
+  }
+}
+
+async function openOrdersModal() {
+  if (!MARKET_USER) {
+    openModal(`
+      <div class="modal-hd">
+        <div>
+          <div class="modal-title">Marketplace orders</div>
+          <div class="modal-sub">Guest browsing stays open, but order history needs a marketplace account.</div>
+        </div>
+        <button class="modal-close" onclick="closeModal()">x</button>
+      </div>
+      <div class="modal-body"><div class="empty-state">Sign in or create a marketplace account to view your saved orders across shops.</div></div>
+      <div class="modal-ft">
+        <button class="btn" onclick="closeModal()">Close</button>
+        <button class="btn btn-pri" onclick="openAccountModal('login')">Sign in</button>
+      </div>
+    `, 540);
+    return;
+  }
+  try {
+    const data = await apiFetch("/marketplace/orders", {headers: authHeaders(false)});
+    const orders = data.orders || [];
+    LAST_MARKET_ORDERS = orders;
+    openModal(`
+      <div class="modal-hd">
+        <div>
+          <div class="modal-title">Your marketplace orders</div>
+          <div class="modal-sub">These orders are matched from the email or phone number on your marketplace account.</div>
+        </div>
+        <button class="modal-close" onclick="closeModal()">x</button>
+      </div>
+      <div class="modal-body">
+        ${orders.length ? `
+          <div class="orders-list">
+            ${orders.map(order => `
+              <div class="order-card">
+                <div class="order-top">
+                  <div>
+                    <div class="order-id">${escapeHtml(order.id)}</div>
+                    <div class="order-shop">${escapeHtml(order.shopName)} | ${escapeHtml(order.items)}</div>
+                  </div>
+                  <div style="text-align:right">
+                    <div style="font-size:15px;font-weight:700">${money(order.total)}</div>
+                    <div style="font-size:11px;color:var(--hint);margin-top:4px">${escapeHtml(order.ago || "")}</div>
+                  </div>
+                </div>
+                <div class="order-meta">
+                  <span class="status-pill ${statusClass(order.status)}">${escapeHtml(order.status)}</span>
+                  <span class="status-pill ${statusClass(order.paymentStatus === "paid" ? "confirmed" : order.paymentStatus)}">${escapeHtml(order.paymentStatus)}</span>
+                  <a class="mini-link" href="/store/${escapeAttr(order.shopSubdomain)}">Open store</a>
+                  <button class="btn btn-sm" onclick="reorderMarketplaceOrder('${escapeAttr(order.id)}')">Reorder</button>
+                  <button class="btn btn-sm" onclick="openTrackingModal('${escapeAttr(order.id)}','${escapeAttr(MARKET_USER.phone || MARKET_USER.email || "")}')">Track</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        ` : `<div class="empty-state">No marketplace orders found for this account yet.</div>`}
+      </div>
+      <div class="modal-ft"><button class="btn" onclick="closeModal()">Close</button></div>
+    `, 860);
+  } catch (error) {
+    showToast(error.message, true);
+  }
+}
+
+function reorderMarketplaceOrder(orderId) {
+  const order = LAST_MARKET_ORDERS.find(entry => entry.id === orderId);
+  const items = order?.itemsJson || order?.items_json || [];
+  if (!items.length) {
+    showToast("This order does not include reorderable item details.", true);
+    return;
+  }
+  items.forEach(item => {
+    const product = findProduct(item.productId) || item;
+    const existing = CART.find(entry => entry.id === (item.productId || item.id));
+    if (existing) existing.qty += Number(item.quantity || 1);
+    else CART.push(buildCartItem({
+      id: item.productId || item.id,
+      name: item.name,
+      price: item.unitPrice || item.price || 0,
+      delivery: order.delivery,
+      shopId: order.shopId,
+      shopName: order.shopName,
+      shopSubdomain: order.shopSubdomain,
+      category: item.category || "",
+      imageUrl: item.imageUrl || "",
+      shopDeliveryFee: 0,
+      shopRating: order.shopRating || 0,
+      shopPopularity: order.shopPopularity || 0,
+      stockQuantity: 99,
+      inStock: true
+    }, Number(item.quantity || 1)));
+  });
+  resetMarketplaceCoupon();
+  saveCart();
+  updateCart();
+  closeModal();
+  openCart();
+}
+function updateCart() {
+  const count = CART.reduce((sum, item) => sum + item.qty, 0);
+  const totals = calculateMarketplaceTotals();
+  document.getElementById("cart-count").textContent = count;
+  document.getElementById("ci-cnt").textContent = count;
+  document.getElementById("cart-sub").textContent = money(totals.subtotal);
+  document.getElementById("cart-tot").textContent = money(totals.total);
+  const groups = totals.groups;
+  document.getElementById("cart-hd-s").textContent = `${count} item${count === 1 ? "" : "s"} across ${groups.length} delivery group${groups.length === 1 ? "" : "s"}`;
+  const wrap = document.getElementById("cart-items-wrap");
+  const footer = document.getElementById("cart-ft");
+  if (!count) {
+    wrap.innerHTML = `<div class="cart-empty">Your marketplace cart is empty.<br>Add live products from any shop to get started.</div>`;
+    footer.style.display = "none";
+    return;
+  }
+  wrap.innerHTML = `<div style="display:flex;justify-content:flex-end;margin-bottom:10px"><button type="button" class="btn btn-sm" onclick="clearCart()">Clear cart</button></div>` + groups.map(group => `
+    <div class="delivery-block">
+      <div class="delivery-title">
+        <span class="delivery-pill">${escapeHtml(deliveryMeta(group.delivery).label)}</span>
+        <span>${money(group.subtotal)}</span>
+      </div>
+      ${group.shops.map(shop => `
+        <div class="delivery-shop">
+          <div class="delivery-shop-row">
+            <a class="shop-link" href="${shop.shopSubdomain ? "/store/" + encodeURIComponent(shop.shopSubdomain) : "#"}">${escapeHtml(shop.shopName)}</a>
+            <span>${money(shop.subtotal)}</span>
+          </div>
+          <div style="font-size:11px;color:var(--hint);margin-bottom:8px">Delivery fee ${money(Number(shop.items[0]?.deliveryFee || 0))}</div>
+          ${shop.items.map(item => `
+            <div class="cart-item">
+              <div class="cart-mark">${item.imageUrl ? `<img src="${escapeAttr(item.imageUrl)}" alt="${escapeAttr(item.name)}" style="width:52px;height:52px;border-radius:14px;object-fit:cover">` : escapeHtml(item.mark || "PR")}</div>
+              <div>
+                <div class="ci-name">${escapeHtml(item.name)}</div>
+                <div class="ci-meta">${money(item.price)} each · ${escapeHtml(item.category || "General")}</div>
+                <div class="ci-qty">
+                  <button type="button" class="qty-btn" onclick="changeQty('${escapeAttr(item.id)}',-1)">-</button>
+                  <span class="qty-v">${item.qty}</span>
+                  <button type="button" class="qty-btn" onclick="changeQty('${escapeAttr(item.id)}',1)">+</button>
+                  <button type="button" class="btn btn-sm" onclick="removeFromCart('${escapeAttr(item.id)}')">Remove</button>
+                </div>
+              </div>
+              <div class="ci-tot">${money(item.price * item.qty)}</div>
+            </div>
+          `).join("")}
+        </div>
+      `).join("")}
+    </div>
+  `).join("");
+  footer.innerHTML = `
+    <div class="cart-totals">
+      <div class="tot-row"><span>Subtotal</span><span>${money(totals.subtotal)}</span></div>
+      <div class="tot-row"><span>Delivery</span><span>${money(totals.deliveryFee)}</span></div>
+      ${MARKET_COUPON ? `<div class="tot-row"><span>Coupon ${escapeHtml(MARKET_COUPON.code)}</span><span style="color:#166534">-${money(totals.discount)}</span></div>` : ""}
+      <div class="tot-final"><span>Total</span><span>${money(totals.total)}</span></div>
+    </div>
+    <button class="checkout-btn" onclick="openCheckout()">Proceed to checkout</button>
+  `;
+  footer.style.display = "block";
+}
+function sanitizeMarketplaceCartItems(items){
+  const catalog=new Map((ALL_PRODUCTS||[]).map(product=>[product.id,product]));
+  return (Array.isArray(items)?items:[]).map(item=>{
+    const fresh=catalog.get(item?.id);
+    if(!fresh)return null;
+    const hasStockField=fresh.stockQuantity!==undefined||fresh.stock_quantity!==undefined;
+    const stock=Number(fresh.stockQuantity??fresh.stock_quantity??0);
+    const live=Boolean(fresh.inStock??fresh.in_stock??true);
+    if(!live||(hasStockField&&stock<=0))return null;
+    const rawQty=Math.max(1,Number(item?.qty??item?.quantity??1)||1);
+    const qty=hasStockField&&stock>0?Math.min(rawQty,stock):rawQty;
+    return buildCartItem(fresh,qty);
+  }).filter(Boolean);
+}
+
+function loadCart(){
+  try{
+    const parsed=JSON.parse(localStorage.getItem(CART_STORAGE_KEY)||"[]");
+    return Array.isArray(parsed)?parsed.filter(item=>item&&item.id&&Number(item.qty||item.quantity||0)>0):[];
+  }catch(_error){
+    return[];
+  }
+}
+
+function saveCart(){
+  const payload=(CART||[]).map(item=>({id:item.id,qty:Math.max(1,Number(item.qty||1)||1)}));
+  localStorage.setItem(CART_STORAGE_KEY,JSON.stringify(payload));
+}
+
+function syncCartWithCatalog(){
+  CART=sanitizeMarketplaceCartItems(CART);
+  saveCart();
+  updateCart();
+}
+
+function addToCart(productId){
+  const product=findProduct(productId);
+  if(!product){showToast("That product is no longer available.",true);return;}
+  const hasStockField=product.stockQuantity!==undefined||product.stock_quantity!==undefined;
+  const stock=Number(product.stockQuantity??product.stock_quantity??0);
+  const live=Boolean(product.inStock??product.in_stock??true);
+  if(!live||(hasStockField&&stock<=0)){showToast("This product is currently out of stock.",true);return;}
+  const next=[...(CART||[])];
+  const existing=next.find(item=>item.id===productId);
+  if(existing){
+    const currentQty=Number(existing.qty||1);
+    if(hasStockField&&stock>0&&currentQty>=stock){showToast("You reached the available stock for this product.",true);return;}
+    existing.qty=currentQty+1;
+  }else{
+    next.push(buildCartItem(product,1));
+  }
+  CART=sanitizeMarketplaceCartItems(next);
+  resetMarketplaceCoupon();
+  saveCart();
+  updateCart();
+  showCartIndicator();
+}
+
+function removeFromCart(productId){
+  CART=sanitizeMarketplaceCartItems((CART||[]).filter(item=>item.id!==productId));
+  resetMarketplaceCoupon();
+  saveCart();
+  updateCart();
+}
+
+function clearCart(){
+  CART=[];
+  resetMarketplaceCoupon();
+  saveCart();
+  updateCart();
+  closeCart();
+}
+
+function changeQty(productId,delta){
+  CART=sanitizeMarketplaceCartItems((CART||[]).map(item=>item.id===productId?{...item,qty:Number(item.qty||1)+delta}:item));
+  resetMarketplaceCoupon();
+  saveCart();
+  updateCart();
+}
+
+function reorderMarketplaceOrder(orderId){
+  const order=LAST_MARKET_ORDERS.find(entry=>entry.id===orderId);
+  const items=order?.itemsJson||order?.items_json||[];
+  if(!items.length){showToast("This order does not include reorderable item details.",true);return;}
+  const next=[...(CART||[])];
+  let added=0;
+  items.forEach(item=>{
+    const product=findProduct(item.productId||item.id);
+    if(!product)return;
+    const existing=next.find(entry=>entry.id===product.id);
+    const qty=Math.max(1,Number(item.quantity||1)||1);
+    if(existing)existing.qty=Number(existing.qty||1)+qty;
+    else next.push(buildCartItem(product,qty));
+    added+=1;
+  });
+  if(!added){showToast("Those products are no longer available in the marketplace.",true);return;}
+  CART=sanitizeMarketplaceCartItems(next);
+  resetMarketplaceCoupon();
+  saveCart();
+  updateCart();
+  closeModal();
+  openCart();
+}
+
+function updateCart() {
+  CART=sanitizeMarketplaceCartItems(CART);
+  saveCart();
+  const count = CART.reduce((sum, item) => sum + item.qty, 0);
+  const totals = calculateMarketplaceTotals();
+  document.getElementById("cart-count").textContent = count;
+  document.getElementById("ci-cnt").textContent = count;
+  document.getElementById("cart-sub").textContent = money(totals.subtotal);
+  document.getElementById("cart-tot").textContent = money(totals.total);
+  const groups = totals.groups;
+  document.getElementById("cart-hd-s").textContent = `${count} item${count === 1 ? "" : "s"} across ${groups.length} delivery group${groups.length === 1 ? "" : "s"}`;
+  const wrap = document.getElementById("cart-items-wrap");
+  const footer = document.getElementById("cart-ft");
+  if (!count) {
+    wrap.innerHTML = `<div class="cart-empty">Your marketplace cart is empty.<br>Add live products from any shop to get started.</div>`;
+    footer.style.display = "none";
+    return;
+  }
+  wrap.innerHTML = `<div style="display:flex;justify-content:flex-end;margin-bottom:10px"><button type="button" class="btn btn-sm" onclick="clearCart()">Clear cart</button></div>` + groups.map(group => `
+    <div class="delivery-block">
+      <div class="delivery-title">
+        <span class="delivery-pill">${escapeHtml(deliveryMeta(group.delivery).label)}</span>
+        <span>${money(group.subtotal)}</span>
+      </div>
+      ${group.shops.map(shop => `
+        <div class="delivery-shop">
+          <div class="delivery-shop-row">
+            <a class="shop-link" href="${shop.shopSubdomain ? "/store/" + encodeURIComponent(shop.shopSubdomain) : "#"}">${escapeHtml(shop.shopName)}</a>
+            <span>${money(shop.subtotal)}</span>
+          </div>
+          <div style="font-size:11px;color:var(--hint);margin-bottom:8px">Delivery fee ${money(Number(shop.items[0]?.deliveryFee || 0))}</div>
+          ${shop.items.map(item => `
+            <div class="cart-item">
+              <div class="cart-mark">${item.imageUrl ? `<img src="${escapeAttr(item.imageUrl)}" alt="${escapeAttr(item.name)}" style="width:52px;height:52px;border-radius:14px;object-fit:cover">` : escapeHtml(item.mark || "PR")}</div>
+              <div>
+                <div class="ci-name">${escapeHtml(item.name)}</div>
+                <div class="ci-meta">${money(item.price)} each · ${escapeHtml(item.category || "General")}</div>
+                <div class="ci-qty">
+                  <button type="button" class="qty-btn" onclick="changeQty('${item.id}',-1)">-</button>
+                  <span class="qty-v">${item.qty}</span>
+                  <button type="button" class="qty-btn" onclick="changeQty('${item.id}',1)">+</button>
+                  <button type="button" class="btn btn-sm" onclick="removeFromCart('${item.id}')">Remove</button>
+                </div>
+              </div>
+              <div class="ci-tot">${money(item.price * item.qty)}</div>
+            </div>
+          `).join("")}
+        </div>
+      `).join("")}
+    </div>
+  `).join("");
+  footer.innerHTML = `
+    <div class="cart-totals">
+      <div class="tot-row"><span>Subtotal</span><span>${money(totals.subtotal)}</span></div>
+      <div class="tot-row"><span>Delivery</span><span>${money(totals.deliveryFee)}</span></div>
+      ${MARKET_COUPON ? `<div class="tot-row"><span>Coupon ${escapeHtml(MARKET_COUPON.code)}</span><span style="color:#166534">-${money(totals.discount)}</span></div>` : ""}
+      <div class="tot-final"><span>Total</span><span>${money(totals.total)}</span></div>
+    </div>
+    <button class="checkout-btn" onclick="openCheckout()">Proceed to checkout</button>
+  `;
+  footer.style.display = "block";
+}
+const FINAL_MARKET_CART_KEY=`${CART_STORAGE_KEY}_v2`;
+window.sanitizeMarketplaceCartItems=sanitizeMarketplaceCartItems=function(items){
+  const catalog=new Map((ALL_PRODUCTS||[]).map(product=>[product.id,product]));
+  return (Array.isArray(items)?items:[]).map(item=>{
+    const fresh=catalog.get(item?.id);
+    if(!fresh)return null;
+    const hasStockField=fresh.stockQuantity!==undefined||fresh.stock_quantity!==undefined;
+    const stock=Number(fresh.stockQuantity??fresh.stock_quantity??0);
+    const live=Boolean(fresh.inStock??fresh.in_stock??true);
+    if(!live||(hasStockField&&stock<=0))return null;
+    const rawQty=Math.max(1,Number(item?.qty??item?.quantity??1)||1);
+    const qty=hasStockField&&stock>0?Math.min(rawQty,stock):rawQty;
+    return buildCartItem(fresh,qty);
+  }).filter(Boolean);
+};
+window.loadCart=loadCart=function(){
+  try{
+    const next=JSON.parse(localStorage.getItem(FINAL_MARKET_CART_KEY)||"[]");
+    if(Array.isArray(next)&&next.length)return next.filter(item=>item&&item.id&&Number(item.qty||item.quantity||0)>0);
+    const legacy=JSON.parse(localStorage.getItem(CART_STORAGE_KEY)||"[]");
+    return Array.isArray(legacy)?legacy.filter(item=>item&&item.id&&Number(item.qty||item.quantity||0)>0):[];
+  }catch(_error){
+    return[];
+  }
+};
+window.saveCart=saveCart=function(){
+  const payload=(CART||[]).map(item=>({id:item.id,qty:Math.max(1,Number(item.qty||1)||1)}));
+  localStorage.removeItem(CART_STORAGE_KEY);
+  localStorage.setItem(FINAL_MARKET_CART_KEY,JSON.stringify(payload));
+};
+window.syncCartWithCatalog=syncCartWithCatalog=function(){
+  CART=sanitizeMarketplaceCartItems(CART);
+  saveCart();
+  updateCart();
+};
+window.addToCart=addToCart=function(productId){
+  const product=findProduct(productId);
+  if(!product){showToast("That product is no longer available.",true);return;}
+  const hasStockField=product.stockQuantity!==undefined||product.stock_quantity!==undefined;
+  const stock=Number(product.stockQuantity??product.stock_quantity??0);
+  const live=Boolean(product.inStock??product.in_stock??true);
+  if(!live||(hasStockField&&stock<=0)){showToast("This product is currently out of stock.",true);return;}
+  const next=[...(CART||[])];
+  const existing=next.find(item=>item.id===productId);
+  if(existing){
+    const currentQty=Number(existing.qty||1);
+    if(hasStockField&&stock>0&&currentQty>=stock){showToast("You reached the available stock for this product.",true);return;}
+    existing.qty=currentQty+1;
+  }else{
+    next.push(buildCartItem(product,1));
+  }
+  CART=sanitizeMarketplaceCartItems(next);
+  resetMarketplaceCoupon();
+  saveCart();
+  updateCart();
+  showCartIndicator();
+};
+window.removeFromCart=removeFromCart=function(productId){
+  CART=sanitizeMarketplaceCartItems((CART||[]).filter(item=>item.id!==productId));
+  resetMarketplaceCoupon();
+  saveCart();
+  updateCart();
+};
+window.clearCart=clearCart=function(){
+  CART=[];
+  resetMarketplaceCoupon();
+  saveCart();
+  updateCart();
+  closeCart();
+};
+window.changeQty=changeQty=function(productId,delta){
+  CART=sanitizeMarketplaceCartItems((CART||[]).map(item=>item.id===productId?{...item,qty:Number(item.qty||1)+delta}:item));
+  resetMarketplaceCoupon();
+  saveCart();
+  updateCart();
+};
+window.reorderMarketplaceOrder=reorderMarketplaceOrder=function(orderId){
+  const order=LAST_MARKET_ORDERS.find(entry=>entry.id===orderId);
+  const items=order?.itemsJson||order?.items_json||[];
+  if(!items.length){showToast("This order does not include reorderable item details.",true);return;}
+  const next=[...(CART||[])];
+  let added=0;
+  items.forEach(item=>{
+    const product=findProduct(item.productId||item.id);
+    if(!product)return;
+    const existing=next.find(entry=>entry.id===product.id);
+    const qty=Math.max(1,Number(item.quantity||1)||1);
+    if(existing)existing.qty=Number(existing.qty||1)+qty;
+    else next.push(buildCartItem(product,qty));
+    added+=1;
+  });
+  if(!added){showToast("Those products are no longer available in the marketplace.",true);return;}
+  CART=sanitizeMarketplaceCartItems(next);
+  resetMarketplaceCoupon();
+  saveCart();
+  updateCart();
+  closeModal();
+  openCart();
+};
+window.updateCart=updateCart=function() {
+  CART=sanitizeMarketplaceCartItems(CART);
+  saveCart();
+  const count = CART.reduce((sum, item) => sum + item.qty, 0);
+  const totals = calculateMarketplaceTotals();
+  document.getElementById("cart-count").textContent = count;
+  document.getElementById("ci-cnt").textContent = count;
+  document.getElementById("cart-sub").textContent = money(totals.subtotal);
+  document.getElementById("cart-tot").textContent = money(totals.total);
+  const groups = totals.groups;
+  document.getElementById("cart-hd-s").textContent = `${count} item${count === 1 ? "" : "s"} across ${groups.length} delivery group${groups.length === 1 ? "" : "s"}`;
+  const wrap = document.getElementById("cart-items-wrap");
+  const footer = document.getElementById("cart-ft");
+  if (!count) {
+    wrap.innerHTML = `<div class="cart-empty">Your marketplace cart is empty.<br>Add live products from any shop to get started.</div>`;
+    footer.style.display = "none";
+    return;
+  }
+  wrap.innerHTML = `<div style="display:flex;justify-content:flex-end;margin-bottom:10px"><button type="button" class="btn btn-sm" onclick="clearCart()">Clear cart</button></div>` + groups.map(group => `
+    <div class="delivery-block">
+      <div class="delivery-title">
+        <span class="delivery-pill">${escapeHtml(deliveryMeta(group.delivery).label)}</span>
+        <span>${money(group.subtotal)}</span>
+      </div>
+      ${group.shops.map(shop => `
+        <div class="delivery-shop">
+          <div class="delivery-shop-row">
+            <a class="shop-link" href="${shop.shopSubdomain ? "/store/" + encodeURIComponent(shop.shopSubdomain) : "#"}">${escapeHtml(shop.shopName)}</a>
+            <span>${money(shop.subtotal)}</span>
+          </div>
+          <div style="font-size:11px;color:var(--hint);margin-bottom:8px">Delivery fee ${money(Number(shop.items[0]?.deliveryFee || 0))}</div>
+          ${shop.items.map(item => `
+            <div class="cart-item">
+              <div class="cart-mark">${item.imageUrl ? `<img src="${escapeAttr(item.imageUrl)}" alt="${escapeAttr(item.name)}" style="width:52px;height:52px;border-radius:14px;object-fit:cover">` : escapeHtml(item.mark || "PR")}</div>
+              <div>
+                <div class="ci-name">${escapeHtml(item.name)}</div>
+                <div class="ci-meta">${money(item.price)} each · ${escapeHtml(item.category || "General")}</div>
+                <div class="ci-qty">
+                  <button type="button" class="qty-btn" onclick="changeQty('${item.id}',-1)">-</button>
+                  <span class="qty-v">${item.qty}</span>
+                  <button type="button" class="qty-btn" onclick="changeQty('${item.id}',1)">+</button>
+                  <button type="button" class="btn btn-sm" onclick="removeFromCart('${item.id}')">Remove</button>
+                </div>
+              </div>
+              <div class="ci-tot">${money(item.price * item.qty)}</div>
+            </div>
+          `).join("")}
+        </div>
+      `).join("")}
+    </div>
+  `).join("");
+  footer.innerHTML = `
+    <div class="cart-totals">
+      <div class="tot-row"><span>Subtotal</span><span>${money(totals.subtotal)}</span></div>
+      <div class="tot-row"><span>Delivery</span><span>${money(totals.deliveryFee)}</span></div>
+      ${MARKET_COUPON ? `<div class="tot-row"><span>Coupon ${escapeHtml(MARKET_COUPON.code)}</span><span style="color:#166534">-${money(totals.discount)}</span></div>` : ""}
+      <div class="tot-final"><span>Total</span><span>${money(totals.total)}</span></div>
+    </div>
+    <button class="checkout-btn" onclick="openCheckout()">Proceed to checkout</button>
+  `;
+  footer.style.display = "block";
+};
+CART=sanitizeMarketplaceCartItems(loadCart());
+saveCart();
+if(typeof updateCart==="function")updateCart();
+if(!window.__marketCartDelegateBound){
+  window.__marketCartDelegateBound=true;
+  document.addEventListener("click",event=>{
+    const target=event.target.closest("[data-market-cart-op]");
+    if(!target)return;
+    event.preventDefault();
+    event.stopPropagation();
+    const op=target.getAttribute("data-market-cart-op");
+    const id=target.getAttribute("data-id")||"";
+    if(op==="clear")window.clearCart();
+    else if(op==="remove")window.removeFromCart(id);
+    else if(op==="inc")window.changeQty(id,1);
+    else if(op==="dec")window.changeQty(id,-1);
+  });
+}
+window.updateCart=updateCart=function() {
+  CART=sanitizeMarketplaceCartItems(CART);
+  saveCart();
+  const count = CART.reduce((sum, item) => sum + item.qty, 0);
+  const totals = calculateMarketplaceTotals();
+  document.getElementById("cart-count").textContent = count;
+  document.getElementById("ci-cnt").textContent = count;
+  document.getElementById("cart-sub").textContent = money(totals.subtotal);
+  document.getElementById("cart-tot").textContent = money(totals.total);
+  const groups = totals.groups;
+  document.getElementById("cart-hd-s").textContent = `${count} item${count === 1 ? "" : "s"} across ${groups.length} delivery group${groups.length === 1 ? "" : "s"}`;
+  const wrap = document.getElementById("cart-items-wrap");
+  const footer = document.getElementById("cart-ft");
+  if (!count) {
+    wrap.innerHTML = `<div class="cart-empty">Your marketplace cart is empty.<br>Add live products from any shop to get started.</div>`;
+    footer.style.display = "none";
+    return;
+  }
+  wrap.innerHTML = `<div style="display:flex;justify-content:flex-end;margin-bottom:10px"><button type="button" class="btn btn-sm" data-market-cart-op="clear">Clear cart</button></div>` + groups.map(group => `
+    <div class="delivery-block">
+      <div class="delivery-title">
+        <span class="delivery-pill">${escapeHtml(deliveryMeta(group.delivery).label)}</span>
+        <span>${money(group.subtotal)}</span>
+      </div>
+      ${group.shops.map(shop => `
+        <div class="delivery-shop">
+          <div class="delivery-shop-row">
+            <a class="shop-link" href="${shop.shopSubdomain ? "/store/" + encodeURIComponent(shop.shopSubdomain) : "#"}">${escapeHtml(shop.shopName)}</a>
+            <span>${money(shop.subtotal)}</span>
+          </div>
+          <div style="font-size:11px;color:var(--hint);margin-bottom:8px">Delivery fee ${money(Number(shop.items[0]?.deliveryFee || 0))}</div>
+          ${shop.items.map(item => `
+            <div class="cart-item">
+              <div class="cart-mark">${item.imageUrl ? `<img src="${escapeAttr(item.imageUrl)}" alt="${escapeAttr(item.name)}" style="width:52px;height:52px;border-radius:14px;object-fit:cover">` : escapeHtml(item.mark || "PR")}</div>
+              <div>
+                <div class="ci-name">${escapeHtml(item.name)}</div>
+                <div class="ci-meta">${money(item.price)} each · ${escapeHtml(item.category || "General")}</div>
+                <div class="ci-qty">
+                  <button type="button" class="qty-btn" data-market-cart-op="dec" data-id="${escapeAttr(item.id)}">-</button>
+                  <span class="qty-v">${item.qty}</span>
+                  <button type="button" class="qty-btn" data-market-cart-op="inc" data-id="${escapeAttr(item.id)}">+</button>
+                  <button type="button" class="btn btn-sm" data-market-cart-op="remove" data-id="${escapeAttr(item.id)}">Remove</button>
+                </div>
+              </div>
+              <div class="ci-tot">${money(item.price * item.qty)}</div>
+            </div>
+          `).join("")}
+        </div>
+      `).join("")}
+    </div>
+  `).join("");
+  footer.innerHTML = `
+    <div class="cart-totals">
+      <div class="tot-row"><span>Subtotal</span><span>${money(totals.subtotal)}</span></div>
+      <div class="tot-row"><span>Delivery</span><span>${money(totals.deliveryFee)}</span></div>
+      ${MARKET_COUPON ? `<div class="tot-row"><span>Coupon ${escapeHtml(MARKET_COUPON.code)}</span><span style="color:#166534">-${money(totals.discount)}</span></div>` : ""}
+      <div class="tot-final"><span>Total</span><span>${money(totals.total)}</span></div>
+    </div>
+    <button class="checkout-btn" onclick="openCheckout()">Proceed to checkout</button>
+  `;
+  footer.style.display = "block";
+};
+window.updateCart();
+</script>
+</body>
+</html>

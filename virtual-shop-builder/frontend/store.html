@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Shop Builder Storefront</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body data-page="store">
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/">Virtual Shop Builder</a>
+      <nav class="topnav">
+        <a href="/marketplace.html">Marketplace</a>
+      </nav>
+    </header>
+
+    <section id="storeHero" class="store-hero">
+      <div>
+        <span class="eyebrow">Storefront</span>
+        <h1 id="storeName">Loading shop...</h1>
+        <p id="storeDescription">Fetching products from the backend.</p>
+      </div>
+      <div class="store-pill" id="storeCategory">Category</div>
+    </section>
+
+    <section class="store-layout">
+      <div>
+        <div id="storeProductGrid" class="product-grid empty-state">Loading products...</div>
+      </div>
+
+      <aside class="card cart-card">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Cart</span>
+            <h3>Checkout</h3>
+          </div>
+        </div>
+        <div id="cartItems" class="stack gap-sm empty-state">Add a product to get started.</div>
+        <div class="cart-total">
+          <span>Total</span>
+          <strong id="cartTotal">INR 0.00</strong>
+        </div>
+        <form id="checkoutForm" class="stack gap-md">
+          <label class="field">
+            <span>Name</span>
+            <input type="text" name="customer_name" required>
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" name="customer_email" required>
+          </label>
+          <label class="field">
+            <span>Phone</span>
+            <input type="tel" name="customer_phone" required>
+          </label>
+          <label class="field">
+            <span>Payment method</span>
+            <select name="payment_method">
+              <option value="razorpay">Razorpay</option>
+              <option value="cod">Cash on delivery</option>
+            </select>
+          </label>
+          <button id="checkoutButton" class="btn btn-primary" type="submit">Place order</button>
+        </form>
+      </aside>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

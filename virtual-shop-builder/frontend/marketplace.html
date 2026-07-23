@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Shop Builder Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="marketplace">
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/">Virtual Shop Builder</a>
+      <nav class="topnav">
+        <a href="/">Dashboard</a>
+        <a href="/marketplace.html" class="active-link">Marketplace</a>
+      </nav>
+    </header>
+
+    <section class="page-hero">
+      <span class="eyebrow">Marketplace</span>
+      <h1>Browse every live shop in one place.</h1>
+      <p>Each card is loaded from the backend, with real product counts and previews pulled from SQLite.</p>
+    </section>
+
+    <section id="marketplaceGrid" class="market-grid empty-state">
+      Loading shops...
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# Python compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+
+# Local configuration files
+.env
+
+# SQLite local databases and write ahead logs
+backend/database.db
+backend/database.db-journal
+backend/database.db-shm
+backend/database.db-wal
+*.db
+
+# User uploaded static assets
+uploads/*
+!uploads/.gitkeep
+
+# IDE configurations
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
